@@ -40,9 +40,28 @@
     <div class="hero-book-card">
       <h2>Book Your Ride</h2>
       <div class="ornament ornament-dark" aria-hidden="true"><span></span><i></i><span></span></div>
-      <a class="hero-book-row" href="book.html?route=jed-mak"><span>From</span><strong>Jeddah Airport</strong></a>
-      <a class="hero-book-row" href="book.html?route=jed-mak"><span>To</span><strong>Makkah</strong></a>
-      <a class="btn btn-whatsapp btn-large hero-book-btn" href="book.html?route=jed-mak">Book on WhatsApp</a>
+      <label class="hero-book-row" for="heroFrom"><span>From</span><select id="heroFrom" class="hero-book-select" aria-label="From">
+        <option value="Jeddah Airport" selected>Jeddah Airport</option>
+        <option value="Hajj Terminal">Hajj Terminal</option>
+        <option value="Makkah">Makkah</option>
+        <option value="Madinah">Madinah</option>
+        <option value="Madinah Airport">Madinah Airport</option>
+        <option value="Madinah Hotel">Madinah Hotel</option>
+        <option value="Taif">Taif</option>
+        <option value="Badr">Badr</option>
+      </select></label>
+      <label class="hero-book-row" for="heroTo"><span>To</span><select id="heroTo" class="hero-book-select" aria-label="To">
+        <option value="Jeddah Airport">Jeddah Airport</option>
+        <option value="Hajj Terminal">Hajj Terminal</option>
+        <option value="Makkah" selected>Makkah</option>
+        <option value="Madinah">Madinah</option>
+        <option value="Madinah Airport">Madinah Airport</option>
+        <option value="Madinah Hotel">Madinah Hotel</option>
+        <option value="Taif">Taif</option>
+        <option value="Badr">Badr</option>
+      </select></label>
+      <p class="hero-book-msg" id="heroBookMsg" role="status" hidden></p>
+      <a class="btn btn-whatsapp btn-large hero-book-btn" id="heroBookBtn" href="book.html?route=jed-mak">Continue to Booking</a>
     </div>
     <p class="hero-vehicles">Toyota Camry &nbsp;•&nbsp; Hyundai Staria &nbsp;•&nbsp; GMC Yukon</p>
     <p class="hero-phone"><a href="https://wa.me/923379248184">+92 337 9248184</a></p>

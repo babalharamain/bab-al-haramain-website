@@ -196,6 +196,44 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 });
 
+/* ---------- home hero From/To ---------- */
+const HERO_ROUTE_MAP = {
+  "Jeddah Airport|Makkah": "jed-mak",
+  "Hajj Terminal|Makkah": "hajj-mak",
+  "Makkah|Jeddah Airport": "mak-jed",
+  "Makkah|Madinah": "mak-mad",
+  "Madinah|Makkah": "mak-mad",
+  "Makkah|Taif": "taif",
+  "Madinah|Badr": "badr",
+  "Madinah Airport|Madinah Hotel": "madapt-hotel",
+  "Madinah Hotel|Madinah Airport": "hotel-madapt"
+};
+function initHeroBook() {
+  const fromEl = $("#heroFrom"), toEl = $("#heroTo"), btn = $("#heroBookBtn"), msg = $("#heroBookMsg");
+  if (!fromEl || !toEl || !btn) return;
+  const update = () => {
+    const from = fromEl.value, to = toEl.value;
+    const routeId = HERO_ROUTE_MAP[`${from}|${to}`];
+    if (routeId) {
+      btn.href = `book.html?route=${routeId}`;
+      btn.textContent = "Continue to Booking";
+      if (msg) { msg.hidden = true; msg.innerHTML = ""; }
+    } else {
+      const text = encodeURIComponent(`Assalamu alaikum, I would like to book a ride from ${from} to ${to} with باب الحرمين Umrah Transport. Please confirm the rate.`);
+      btn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
+      btn.textContent = "Ask on WhatsApp";
+      if (msg) {
+        msg.innerHTML = `No fixed online rate for ${from} → ${to} yet. Message us on <a href="${btn.href}" target="_blank" rel="noopener">WhatsApp</a> and we will confirm the rate.`;
+        msg.hidden = false;
+      }
+    }
+  };
+  fromEl.addEventListener("change", update);
+  toEl.addEventListener("change", update);
+  update();
+}
+initHeroBook();
+
 /* ---------- misc / page init ---------- */
 const waChat = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Assalamu alaikum, I have a question about booking with باب الحرمين Umrah Transport.")}`;
 const floatBtn = $("#floatWhatsapp");
