@@ -1,11 +1,10 @@
 /* ============================================================
    باب الحرمين — Umrah Transport
-   CONFIG: change the WhatsApp number when Aji gives the real
-   booking number. Rates below are Aji's confirmed rates.
+   CONFIG: Aji's WhatsApp booking number.
+   Rates below are Aji's confirmed rates (new list, 2026-12-30).
    ============================================================ */
 const CONFIG = {
-  // TODO: replace with the real WhatsApp booking number (country code + number, digits only)
-  whatsappNumber: "966500000000"
+  whatsappNumber: "923379248184"
 };
 
 const VEHICLES = [
@@ -19,16 +18,16 @@ const VEHICLES = [
 
 /* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
 const ROUTES = [
-  { id: "jed-mak",     from: "Jeddah Airport", to: "Makkah",         sub: "Airport pickup", prices: { camry: 250, staria: 300, h1: 275, hiace: 350, coaster: 500, yukon: 325 } },
-  { id: "hajj-mak",    from: "Hajj Terminal",  to: "Makkah",         sub: "Hajj Terminal pickup", prices: { camry: 350, staria: 370, h1: 370, hiace: 400, coaster: 600, yukon: 500 } },
-  { id: "mak-jed",     from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 450, yukon: 350 } },
-  { id: "mak-mad",     from: "Makkah",         to: "Madinah",        sub: "Both ways — same rate each way", prices: { camry: 370, staria: 500, h1: 450, hiace: 500, coaster: 800, yukon: 800 } },
-  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat section", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 400, yukon: 300 } },
-  { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour",     sub: "9 places · 3–4 hours", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 400, yukon: 300 } },
-  { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat section", prices: { camry: 350, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 500 } },
-  { id: "badr",        from: "Madinah",        to: "Badr Ziyarat",   sub: "5 places — see Ziyarat section", prices: { camry: 300, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 500 } },
-  { id: "madapt-hotel", from: "Madinah Airport", to: "Hotel",        sub: "Airport pickup", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 350, yukon: 250 } },
-  { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 100, staria: 150, h1: 150, hiace: 200, coaster: 300, yukon: 200 } }
+  { id: "jed-mak",     from: "Jeddah Airport", to: "Makkah",         sub: "Airport pickup", prices: { camry: 250, staria: 300, h1: 275, hiace: 350, coaster: 500, yukon: 500 } },
+  { id: "hajj-mak",    from: "Hajj Terminal",  to: "Makkah",         sub: "Hajj Terminal pickup", prices: { camry: 350, staria: 370, h1: 370, hiace: 400, coaster: 600, yukon: 600 } },
+  { id: "mak-jed",     from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 200, staria: 250, h1: 200, hiace: 250, coaster: 450, yukon: 400 } },
+  { id: "mak-mad",     from: "Makkah",         to: "Madinah",        sub: "Both ways — same rate each way", prices: { camry: 399, staria: 500, h1: 450, hiace: 550, coaster: 800, yukon: 850 } },
+  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat section", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
+  { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour",     sub: "9 places · 3–4 hours", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
+  { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat section", prices: { camry: 400, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 700 } },
+  { id: "badr",        from: "Madinah",        to: "Badr Ziyarat",   sub: "5 places — see Ziyarat section", prices: { camry: 300, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 600 } },
+  { id: "madapt-hotel", from: "Madinah Airport", to: "Hotel",        sub: "Airport pickup", prices: { camry: 200, staria: 250, h1: 200, hiace: 250, coaster: 350, yukon: 350 } },
+  { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 150, hiace: 200, coaster: 300, yukon: 300 } }
 ];
 
 const state = { vehicle: "camry", route: "jed-mak", step: 1 };
