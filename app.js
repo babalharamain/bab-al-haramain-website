@@ -30,10 +30,10 @@ const ROUTES = [
   { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 150, hiace: 200, coaster: 300, yukon: 300 } }
 ];
 
-const state = { vehicle: "camry", route: "jed-mak", step: 1 };
+const state = { vehicle: "camry", route: "jed-mak", routeSet: false, step: 1 };
 const params = new URLSearchParams(location.search);
 if (VEHICLES.some(v => v.id === params.get("vehicle"))) state.vehicle = params.get("vehicle");
-if (ROUTES.some(r => r.id === params.get("route"))) state.route = params.get("route");
+if (ROUTES.some(r => r.id === params.get("route"))) { state.route = params.get("route"); state.routeSet = true; }
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const vehicle = () => VEHICLES.find(v => v.id === state.vehicle);
@@ -60,6 +60,7 @@ function renderVehicles() {
         <span class="vehicle-name">${v.name}</span>
         <span class="vehicle-desc" style="display:block">${v.desc}</span>
         <span class="vehicle-cap">${capLine(v)}</span>
+        ${state.routeSet ? `<span class="vehicle-price"><strong>${route().prices[v.id]} SAR</strong><small>${routeLabel(route())} · fixed rate</small></span>` : ""}
       </span>
     </button>`).join("");
   $$("#vehicleGrid .vehicle-card").forEach(card =>
@@ -79,7 +80,7 @@ function renderRoutes() {
       <span class="route-price"><strong>${r.prices[state.vehicle]} SAR</strong><small>FIXED RATE</small></span>
     </button>`).join("");
   $$("#routeList .route-card").forEach(card =>
-    card.addEventListener("click", () => { state.route = card.dataset.route; renderRoutes(); renderSummary(); }));
+    card.addEventListener("click", () => { state.route = card.dataset.route; state.routeSet = true; renderRoutes(); renderVehicles(); renderSummary(); }));
 }
 
 /* ---------- render: summary + counts ---------- */

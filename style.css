@@ -120,6 +120,9 @@ a{color:inherit;text-decoration:none}
 .vehicle-cap{display:flex;gap:14px;margin-top:9px;font-size:13px;font-weight:600;color:var(--green-700)}
 .vehicle-cap span{display:inline-flex;align-items:center;gap:6px}
 .vehicle-cap svg{width:16px;height:16px;color:var(--gold-dark)}
+.vehicle-price{display:block;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.vehicle-price strong{display:block;font-size:19px;font-weight:800;color:var(--green-800);line-height:1.15}
+.vehicle-price small{display:block;margin-top:2px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 
 /* route list */
 .route-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
@@ -262,6 +265,7 @@ a{color:inherit;text-decoration:none}
   .vehicle-body{padding:12px 13px 14px}
   .vehicle-name{font-size:14.5px}
   .vehicle-cap{flex-direction:column;gap:3px;font-size:12.5px}
+  .vehicle-price strong{font-size:17px}
   .fleet-grid,.why-grid,.ziyarat-cards{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .panel-actions .btn{flex:1 1 100%}
