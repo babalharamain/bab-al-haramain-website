@@ -22,15 +22,18 @@ const ROUTES = [
   { id: "hajj-mak",    from: "Hajj Terminal",  to: "Makkah",         sub: "Hajj Terminal pickup", prices: { camry: 350, staria: 370, h1: 370, hiace: 400, coaster: 600, yukon: 600 } },
   { id: "mak-jed",     from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 200, staria: 250, h1: 200, hiace: 250, coaster: 450, yukon: 400 } },
   { id: "mak-mad",     from: "Makkah",         to: "Madinah",        sub: "Both ways — same rate each way", prices: { camry: 399, staria: 500, h1: 450, hiace: 550, coaster: 800, yukon: 850 } },
-  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat section", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
+  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat page", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
   { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour",     sub: "9 places · 3–4 hours", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
-  { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat section", prices: { camry: 400, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 700 } },
-  { id: "badr",        from: "Madinah",        to: "Badr Ziyarat",   sub: "5 places — see Ziyarat section", prices: { camry: 300, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 600 } },
+  { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat page", prices: { camry: 400, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 700 } },
+  { id: "badr",        from: "Madinah",        to: "Badr Ziyarat",   sub: "5 places — see Ziyarat page", prices: { camry: 300, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 600 } },
   { id: "madapt-hotel", from: "Madinah Airport", to: "Hotel",        sub: "Airport pickup", prices: { camry: 200, staria: 250, h1: 200, hiace: 250, coaster: 350, yukon: 350 } },
   { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 150, hiace: 200, coaster: 300, yukon: 300 } }
 ];
 
 const state = { vehicle: "camry", route: "jed-mak", step: 1 };
+const params = new URLSearchParams(location.search);
+if (VEHICLES.some(v => v.id === params.get("vehicle"))) state.vehicle = params.get("vehicle");
+if (ROUTES.some(r => r.id === params.get("route"))) state.route = params.get("route");
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const vehicle = () => VEHICLES.find(v => v.id === state.vehicle);
@@ -109,7 +112,7 @@ function goStep(n) {
     t.classList.toggle("is-active", s === n);
     t.classList.toggle("is-done", s < n);
   });
-  $("#booking").scrollIntoView({ behavior: "smooth", block: "start" });
+  const bk = $("#booking"); if (bk) bk.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $$("[data-next]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.next)));
 $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
@@ -124,7 +127,7 @@ function renderFleet() {
         <p class="fleet-desc">${v.desc}</p>
         <div class="fleet-cap">${capLine(v)}</div>
         <p class="fleet-from">from <strong>${fromPrice(v)} SAR</strong></p>
-        <button type="button" class="btn btn-gold btn-small fleet-book" data-book-vehicle="${v.id}">Book ${v.name.split(" ").pop()}</button>
+        <a class="btn btn-gold btn-small fleet-book" href="book.html?vehicle=${v.id}">Book ${v.name.split(" ").pop()}</a>
       </div>
     </article>`).join("");
   $$("[data-book-vehicle]").forEach(b => b.addEventListener("click", () => {
@@ -132,22 +135,30 @@ function renderFleet() {
     renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); goStep(2);
   }));
 }
-function renderRoutesTable() {
-  $("#routesTable").innerHTML = ROUTES.map(r => `
-    <button type="button" class="route-row" data-book-route="${r.id}">
+function routeRow(r) {
+  return `<a class="route-row" href="book.html?route=${r.id}">
       <span class="route-icon">${ICONS.pin}</span>
       <span class="route-row-name">${routeLabel(r)}<small>${r.sub}</small></span>
       <span class="route-row-price"><strong>${r.prices.camry} SAR</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">CAMRY</small></span>
       <span class="route-row-arrow">${ICONS.arrow}</span>
-    </button>`).join("");
-  $$("[data-book-route]").forEach(b => b.addEventListener("click", () => {
-    state.route = b.dataset.bookRoute;
-    renderRoutes(); renderSummary(); goStep(1);
-  }));
+    </a>`;
+}
+function renderPopular() {
+  const el = $("#popularRoutes"); if (!el) return;
+  el.innerHTML = ["jed-mak","mak-mad","mak-ziyarat","mad-ziyarat"].map(id => routeRow(ROUTES.find(r => r.id === id))).join("");
+}
+function renderFullRates() {
+  const el = $("#fullRates"); if (!el) return;
+  const head = VEHICLES.map(v => `<th scope="col"><a href="fleet.html">${v.name.replace("Toyota ","").replace("Hyundai ","").replace("GMC ","")}</a><small>${v.passengers} passengers</small></th>`).join("");
+  const rows = ROUTES.map(r => `<tr><th scope="row">${routeLabel(r)}<small>${r.sub}</small></th>` +
+    VEHICLES.map(v => `<td><a class="rate-cell" href="book.html?vehicle=${v.id}&route=${r.id}" aria-label="Book ${v.name} for ${routeLabel(r)} at ${r.prices[v.id]} SAR">${r.prices[v.id]}</a></td>`).join("") + "</tr>").join("");
+  el.innerHTML = `<table class="rate-table"><thead><tr><th scope="col" class="rate-corner">Route</th>${head}</tr></thead><tbody>${rows}</tbody></table>
+    <p class="rate-table-note">All prices in SAR, per vehicle. Tap any price to book that vehicle on that route.</p>`;
 }
 
 /* ---------- WhatsApp booking ---------- */
-$("#bookingForm").addEventListener("submit", e => {
+const bookingForm = $("#bookingForm");
+if (bookingForm) bookingForm.addEventListener("submit", e => {
   e.preventDefault();
   const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim();
   const date = $("#fDate").value, time = $("#fTime").value;
@@ -188,28 +199,30 @@ $("#bookingForm").addEventListener("submit", e => {
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 });
 
-/* ---------- misc ---------- */
+/* ---------- misc / page init ---------- */
 const waChat = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Assalamu alaikum, I have a question about booking with باب الحرمين Umrah Transport.")}`;
-$("#contactWhatsapp").href = waChat;
-$("#floatWhatsapp").href = waChat;
-$("#year").textContent = new Date().getFullYear();
-$("#fDate").min = new Date().toISOString().slice(0, 10);
-
-const menuBtn = $("#menuBtn"), mainNav = $("#mainNav");
-menuBtn.addEventListener("click", () => {
-  const open = mainNav.classList.toggle("is-open");
-  menuBtn.setAttribute("aria-expanded", open);
-});
-$$("#mainNav a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("is-open")));
-
-renderVehicles();
-renderRoutes();
-renderSummary();
-fillCounts();
-renderFleet();
-renderRoutesTable();
-
 const floatBtn = $("#floatWhatsapp");
-const toggleFloat = () => floatBtn.classList.toggle("is-visible", window.scrollY > 560);
-window.addEventListener("scroll", toggleFloat, { passive: true });
-toggleFloat();
+if (floatBtn) floatBtn.href = waChat;
+const yearEl = $("#year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+const dateEl = $("#fDate");
+if (dateEl) dateEl.min = new Date().toISOString().slice(0, 10);
+
+if ($("#vehicleGrid")) { renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); }
+if ($("#fleetGrid")) renderFleet();
+renderPopular();
+renderFullRates();
+
+/* ziyarat tour tabs */
+$$("[data-tour-tab]").forEach(tab => tab.addEventListener("click", () => {
+  $$("[data-tour-tab]").forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", t === tab); });
+  $$("[data-tour-panel]").forEach(p => p.classList.toggle("is-active", p.dataset.tourPanel === tab.dataset.tourTab));
+}));
+const tourParam = params.get("tour");
+if (tourParam) { const t = $(`[data-tour-tab="${tourParam}"]`); if (t) t.click(); }
+
+if (floatBtn) {
+  const toggleFloat = () => floatBtn.classList.toggle("is-visible", window.scrollY > 560);
+  window.addEventListener("scroll", toggleFloat, { passive: true });
+  toggleFloat();
+}

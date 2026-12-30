@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Ride — باب الحرمين Umrah Transport</title>
+<meta name="description" content="Book your private Umrah transfer in three steps: choose vehicle, route and details, then confirm on WhatsApp. Fixed rate shown first, pay on arrival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304231a'/%3E%3Cpath d='M32 8 L50 26 V54 H40 V38 a8 8 0 0 0 -16 0 V54 H14 V26 Z' fill='none' stroke='%23c9a24b' stroke-width='3.5'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-row">
+    <a class="brand" href="index.html" aria-label="Bab Al Haramain home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 L52 25 V57 H41 V39 a9 9 0 0 0 -18 0 V57 H12 V25 Z" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="32" cy="17" r="2.6" fill="currentColor"/></svg>
+      <span class="brand-text"><span class="brand-name" lang="ar" dir="rtl">باب الحرمين</span><span class="brand-sub">UMRAH TRANSPORT</span></span>
+    </a>
+    <a class="btn btn-whatsapp btn-small header-wa" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Book on WhatsApp</a>
+  </div>
+  <nav class="tab-bar" aria-label="Main navigation"><a class="tab" href="index.html">Home</a><a class="tab is-active" href="book.html" aria-current="page">Book</a><a class="tab" href="fleet.html">Fleet</a><a class="tab" href="routes.html">Routes</a><a class="tab" href="ziyarat.html">Ziyarat</a><a class="tab" href="faq.html">FAQ</a><a class="tab" href="faq.html#contact">Contact</a></nav>
+</header>
+<section class="page-hero">
+  <p class="section-kicker">RESERVATION</p>
+  <h1 class="section-title section-title-light">Book Your Ride</h1>
+  <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+  <p class="section-lead section-lead-light">Three simple steps. Your fixed rate is shown before you share any details.</p>
+</section>
+<main>
+<section class="section section-ivory page-section" id="booking">
+  <div class="container">
+    <div class="booking-card">
+      <ol class="steps" aria-label="Booking steps">
+        <li class="step-tab is-active" data-step-tab="1"><span class="step-num">1</span><span class="step-label">Vehicle</span></li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step-tab" data-step-tab="2"><span class="step-num">2</span><span class="step-label">Route</span></li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step-tab" data-step-tab="3"><span class="step-num">3</span><span class="step-label">Details</span></li>
+      </ol>
+      <div class="step-panel is-active" data-step-panel="1">
+        <h2 class="panel-title">Choose your vehicle</h2>
+        <div class="vehicle-grid" id="vehicleGrid" role="radiogroup" aria-label="Choose your vehicle"></div>
+        <div class="panel-actions panel-actions-end">
+          <button class="btn btn-green btn-large" type="button" data-next="2">Continue to Route <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="step-panel" data-step-panel="2">
+        <h2 class="panel-title">Choose your route</h2>
+        <p class="panel-note" id="routeNote"></p>
+        <div class="route-list" id="routeList" role="radiogroup" aria-label="Choose your route"></div>
+        <div class="panel-actions">
+          <button class="btn btn-outline btn-large" type="button" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
+          <button class="btn btn-green btn-large" type="button" data-next="3">Continue to Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <div class="step-panel" data-step-panel="3">
+        <h2 class="panel-title">Your details</h2>
+        <div class="summary-box" id="summaryBox"></div>
+        <form id="bookingForm" novalidate>
+          <div class="form-grid">
+            <label class="field"><span>Full name *</span><input type="text" id="fName" autocomplete="name" placeholder="Your full name"></label>
+            <label class="field"><span>WhatsApp number *</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+92 300 0000000"></label>
+            <label class="field"><span>Pickup date *</span><input type="date" id="fDate"></label>
+            <label class="field"><span>Pickup time *</span><input type="time" id="fTime"></label>
+            <label class="field"><span>Passengers</span><select id="fPassengers"></select></label>
+            <label class="field"><span>Luggage bags</span><select id="fBags"></select></label>
+            <label class="field field-wide"><span>Pickup location (hotel / terminal)</span><input type="text" id="fPickup" placeholder="e.g. Hotel name, Makkah — or Jeddah Airport Terminal 1"></label>
+            <label class="field field-wide"><span>Drop-off location (hotel)</span><input type="text" id="fDropoff" placeholder="e.g. Hotel name, Madinah"></label>
+            <label class="field"><span>Flight number (if airport pickup)</span><input type="text" id="fFlight" placeholder="e.g. PK 741"></label>
+            <label class="field"><span>Notes</span><input type="text" id="fNotes" placeholder="Child seat, wheelchair, Zamzam…"></label>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <div class="panel-actions">
+            <button class="btn btn-outline btn-large" type="button" data-back="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
+            <button class="btn btn-whatsapp btn-large" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg><span id="whatsappBtnLabel">Book on WhatsApp</span></button>
+          </div>
+          <p class="pay-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No advance payment — pay the driver on arrival.</p>
+        </form>
+      </div>
+    </div>
+    <p class="rate-note">Rates are per vehicle, not per person. Final rate confirmed on WhatsApp before booking. See the <a class="text-link" href="routes.html">full rate list</a> or <a class="text-link" href="fleet.html">our fleet</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-name" lang="ar" dir="rtl">باب الحرمين</span>
+      <span class="brand-sub">UMRAH TRANSPORT</span>
+      <p>Private Umrah transfers between Makkah, Madinah and Jeddah Airport. Fixed rate shown first, pay the driver on arrival.</p>
+      <p class="footer-phone">WhatsApp: <a href="https://wa.me/923379248184">+92 337 9248184</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="book.html">Book a Ride</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="routes.html">Routes &amp; Rates</a>
+      <a href="ziyarat.html">Ziyarat Tours</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <nav class="footer-nav" aria-label="Policies">
+      <h3>Policies</h3>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cancellation.html">Cancellation Policy</a>
+      <a href="faq.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom"><p>© <span id="year"></span> <span lang="ar" dir="rtl">باب الحرمين</span> Umrah Transport. All rights reserved.</p></div>
+</footer>
+<a class="float-whatsapp" id="floatWhatsapp" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+<script src="app.js"></script>
+</body>
+</html>
