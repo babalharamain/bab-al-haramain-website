@@ -49,7 +49,6 @@ const ICONS = {
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const capLine = v => `<span>${ICONS.users}${v.passengers} passengers</span><span>${ICONS.bag}${v.bags} bags</span>`;
-const fromPrice = v => Math.min(...ROUTES.map(r => r.prices[v.id]));
 
 /* ---------- render: vehicles ---------- */
 function renderVehicles() {
@@ -61,7 +60,6 @@ function renderVehicles() {
         <span class="vehicle-name">${v.name}</span>
         <span class="vehicle-desc" style="display:block">${v.desc}</span>
         <span class="vehicle-cap">${capLine(v)}</span>
-        <span class="vehicle-from" style="display:block">from <strong>${fromPrice(v)} SAR</strong></span>
       </span>
     </button>`).join("");
   $$("#vehicleGrid .vehicle-card").forEach(card =>
@@ -126,7 +124,6 @@ function renderFleet() {
         <h3 class="fleet-name">${v.name}</h3>
         <p class="fleet-desc">${v.desc}</p>
         <div class="fleet-cap">${capLine(v)}</div>
-        <p class="fleet-from">from <strong>${fromPrice(v)} SAR</strong></p>
         <a class="btn btn-gold btn-small fleet-book" href="book.html?vehicle=${v.id}">Book ${v.name.split(" ").pop()}</a>
       </div>
     </article>`).join("");
