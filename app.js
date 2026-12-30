@@ -213,87 +213,76 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 });
 
-/* ---------- home hero From/To ---------- */
-const HERO_ROUTE_MAP = {
-  "Jeddah Airport|Makkah": "jed-mak",
-  "Hajj Terminal|Makkah": "hajj-mak",
-  "Makkah|Jeddah Airport": "mak-jed",
-  "Makkah|Madinah": "mak-mad",
-  "Madinah|Makkah": "mak-mad",
-  "Makkah|Taif": "taif",
-  "Madinah|Badr": "badr",
-  "Madinah Airport|Madinah Hotel": "madapt-hotel",
-  "Madinah Hotel|Madinah Airport": "hotel-madapt",
-  "Makkah|Makkah Ziyarat": "mak-ziyarat",
-  "Madinah|Madinah Ziyarat": "mad-ziyarat",
-  "Makkah|Taif Ziyarat": "taif",
-  "Madinah|Badr Ziyarat": "badr"
-};
-const ROUTE_DESTINATIONS = {
-  "jed-mak": ["Jeddah Airport", "Makkah"],
-  "hajj-mak": ["Hajj Terminal", "Makkah"],
-  "mak-jed": ["Makkah", "Jeddah Airport"],
-  "mak-mad": ["Makkah", "Madinah"],
-  "mak-ziyarat": ["Makkah", "Makkah Ziyarat"],
-  "mad-ziyarat": ["Madinah", "Madinah Ziyarat"],
-  "taif": ["Makkah", "Taif Ziyarat"],
-  "badr": ["Madinah", "Badr Ziyarat"],
-  "madapt-hotel": ["Madinah Airport", "Madinah Hotel"],
-  "hotel-madapt": ["Madinah Hotel", "Madinah Airport"]
-};
-function initHeroBook() {
-  const fromEl = $("#heroFrom"), toEl = $("#heroTo"), btn = $("#heroBookBtn"), msg = $("#heroBookMsg");
-  if (!fromEl || !toEl || !btn) return;
-  const update = () => {
-    const from = fromEl.value, to = toEl.value;
-    const routeId = HERO_ROUTE_MAP[`${from}|${to}`];
-    if (routeId) {
-      btn.href = `book.html?route=${routeId}`;
-      btn.textContent = "Next";
-      if (msg) { msg.hidden = true; msg.innerHTML = ""; }
-    } else {
-      const text = encodeURIComponent(`Assalamu alaikum, I would like to book a ride from ${from} to ${to} with باب الحرمين Umrah Transport. Please confirm the rate.`);
-      btn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${text}`;
-      btn.textContent = "Ask on WhatsApp";
-      if (msg) {
-        msg.innerHTML = `No fixed online rate for ${from} → ${to} yet. Message us on <a href="${btn.href}" target="_blank" rel="noopener">WhatsApp</a> and we will confirm the rate.`;
-        msg.hidden = false;
-      }
-    }
-  };
-  fromEl.addEventListener("change", update);
-  toEl.addEventListener("change", update);
-  update();
-}
-initHeroBook();
+/* ---------- destinations: From/To pickers (home + book step 1) ----------
+   Single source of truth. Every pair offered maps to a route in ROUTES
+   above, so Next always works and vehicle rates always exist.
+   The To list is rebuilt from the chosen From, so a customer can never
+   pick a combination with no fixed rate. Makkah<->Madinah is one route
+   ("both ways — same rate each way"), offered in both directions. */
+const DESTINATION_PAIRS = [
+  { from: "Jeddah Airport",  to: "Makkah",          routeId: "jed-mak" },
+  { from: "Hajj Terminal",   to: "Makkah",          routeId: "hajj-mak" },
+  { from: "Makkah",          to: "Jeddah Airport",  routeId: "mak-jed" },
+  { from: "Makkah",          to: "Madinah",         routeId: "mak-mad" },
+  { from: "Madinah",         to: "Makkah",          routeId: "mak-mad" },
+  { from: "Makkah",          to: "Makkah Ziyarat",  routeId: "mak-ziyarat" },
+  { from: "Madinah",         to: "Madinah Ziyarat", routeId: "mad-ziyarat" },
+  { from: "Makkah",          to: "Taif Ziyarat",    routeId: "taif" },
+  { from: "Madinah",         to: "Badr Ziyarat",    routeId: "badr" },
+  { from: "Madinah Airport", to: "Madinah Hotel",   routeId: "madapt-hotel" },
+  { from: "Madinah Hotel",   to: "Madinah Airport", routeId: "hotel-madapt" }
+];
+const FROM_PLACES = [...new Set(DESTINATION_PAIRS.map(p => p.from))];
+const pairsFrom = from => DESTINATION_PAIRS.filter(p => p.from === from);
+const pairFor = (from, to) => DESTINATION_PAIRS.find(p => p.from === from && p.to === to);
 
-/* ---------- booking step 1: destination ---------- */
-function initDestinationStep() {
-  const fromEl = $("#bookFrom"), toEl = $("#bookTo"), nextBtn = $("#destNext"), msg = $("#destMsg");
-  if (!fromEl || !toEl || !nextBtn) return;
-  if (state.routeSet && ROUTE_DESTINATIONS[state.route]) {
-    [fromEl.value, toEl.value] = ROUTE_DESTINATIONS[state.route];
-  }
-  const sync = () => {
-    const routeId = HERO_ROUTE_MAP[`${fromEl.value}|${toEl.value}`];
-    if (routeId) {
-      state.route = routeId; state.routeSet = true;
-      if (msg) { msg.hidden = true; msg.innerHTML = ""; }
-    } else {
-      state.routeSet = false;
-      if (msg) {
-        const text = encodeURIComponent(`Assalamu alaikum, I would like to book a ride from ${fromEl.value} to ${toEl.value} with باب الحرمين Umrah Transport. Please confirm the rate.`);
-        msg.innerHTML = `No fixed online rate for ${fromEl.value} → ${toEl.value} yet. Message us on <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${text}" target="_blank" rel="noopener">WhatsApp</a> and we will confirm the rate, or choose another destination.`;
-        msg.hidden = false;
-      }
-    }
-    renderVehicles(); renderRoutes(); renderSummary();
-    return routeId;
+function fillOptions(el, values, selected) {
+  el.innerHTML = values.map(v => `<option value="${v}"${v === selected ? " selected" : ""}>${v}</option>`).join("");
+  el.value = selected;
+}
+
+/* Wires a From/To pair of selects. onChange(pair) fires on init and on
+   every change; pair is always a valid DESTINATION_PAIRS entry. */
+function initDestinationPicker(fromEl, toEl, initialRouteId, onChange) {
+  if (!fromEl || !toEl) return;
+  const initial = DESTINATION_PAIRS.find(p => p.routeId === initialRouteId) || DESTINATION_PAIRS[0];
+  fillOptions(fromEl, FROM_PLACES, initial.from);
+  const syncTo = (keepTo) => {
+    const options = pairsFrom(fromEl.value);
+    const chosen = options.find(p => p.to === keepTo) || options[0];
+    fillOptions(toEl, options.map(p => p.to), chosen.to);
+    onChange(chosen);
   };
-  fromEl.addEventListener("change", sync);
-  toEl.addEventListener("change", sync);
-  nextBtn.addEventListener("click", () => { if (sync()) goStep(2); });
-  sync();
+  fromEl.addEventListener("change", () => syncTo(toEl.value));
+  toEl.addEventListener("change", () => onChange(pairFor(fromEl.value, toEl.value)));
+  syncTo(initial.to);
+}
+
+function destinationNote(pair) {
+  return `${pair.from} \u2192 ${pair.to} \u00b7 fixed rates for every vehicle on the next step.`;
+}
+
+/* home hero */
+(function initHeroBook() {
+  const btn = $("#heroBookBtn"), msg = $("#heroBookMsg");
+  if (!btn) return;
+  initDestinationPicker($("#heroFrom"), $("#heroTo"), "jed-mak", pair => {
+    btn.href = `book.html?route=${pair.routeId}`;
+    btn.textContent = "Next";
+    if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
+  });
+})();
+
+/* booking step 1 */
+function initDestinationStep() {
+  const nextBtn = $("#destNext"), msg = $("#destMsg");
+  if (!nextBtn) return;
+  initDestinationPicker($("#bookFrom"), $("#bookTo"), state.routeSet ? state.route : "jed-mak", pair => {
+    state.route = pair.routeId; state.routeSet = true;
+    if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
+    renderVehicles(); renderRoutes(); renderSummary();
+  });
+  nextBtn.addEventListener("click", () => goStep(2));
 }
 
 /* ---------- misc / page init ---------- */
