@@ -1,33 +1,34 @@
 /* ============================================================
    باب الحرمين — Umrah Transport
-   CONFIG: change these two values when Aji gives the real
-   WhatsApp booking number and final rates.
+   CONFIG: change the WhatsApp number when Aji gives the real
+   booking number. Rates below are Aji's confirmed rates.
    ============================================================ */
 const CONFIG = {
   // TODO: replace with the real WhatsApp booking number (country code + number, digits only)
-  whatsappNumber: "966500000000",
-  // TODO: rates below are DEMO rates — replace with final rates
-  demoRates: true
+  whatsappNumber: "966500000000"
 };
 
 const VEHICLES = [
-  { id: "camry",  name: "Toyota Camry",   desc: "Comfortable sedan",   passengers: 4,  bags: 2,  img: "assets/camry.jpg",  alt: "White Toyota Camry sedan" },
-  { id: "staria", name: "Hyundai Staria", desc: "Family van — most popular", passengers: 7, bags: 6, img: "assets/staria.jpg", alt: "White Hyundai Staria family van" },
-  { id: "hiace",  name: "Toyota HiAce",   desc: "Large group van",     passengers: 11, bags: 10, img: "assets/hiace.jpg",  alt: "White Toyota HiAce group van" },
-  { id: "yukon",  name: "GMC Yukon",      desc: "VIP luxury SUV",      passengers: 6,  bags: 5,  img: "assets/yukon.webp", alt: "Black GMC Yukon luxury SUV" }
+  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "assets/camry-black.webp", alt: "Black Toyota Camry sedan" },
+  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "assets/staria.jpg",  alt: "White Hyundai Staria family van" },
+  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "assets/h1-black.webp", alt: "Black Hyundai H-1 passenger van" },
+  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "assets/hiace.jpg",   alt: "White Toyota HiAce group van" },
+  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "assets/coaster.webp", alt: "White Toyota Coaster minibus" },
+  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "assets/yukon.webp",  alt: "Black GMC Yukon luxury SUV" }
 ];
 
-/* prices[vehicleId] in SAR — DEMO rates */
+/* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
 const ROUTES = [
-  { id: "jed-mak", from: "Jeddah Airport", to: "Makkah",        sub: "Airport pickup · approx. 1.5 hours", prices: { camry: 250, staria: 300, hiace: 350, yukon: 500 } },
-  { id: "mak-jed", from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off · approx. 1.5 hours", prices: { camry: 200, staria: 250, hiace: 300, yukon: 450 } },
-  { id: "mak-mad", from: "Makkah",         to: "Madinah",        sub: "Intercity · approx. 4.5 hours", prices: { camry: 400, staria: 500, hiace: 600, yukon: 800 } },
-  { id: "mad-mak", from: "Madinah",        to: "Makkah",         sub: "Intercity · approx. 4.5 hours", prices: { camry: 400, staria: 500, hiace: 600, yukon: 800 } },
-  { id: "jed-mad", from: "Jeddah Airport", to: "Madinah",        sub: "Airport pickup · approx. 5 hours", prices: { camry: 500, staria: 600, hiace: 700, yukon: 950 } },
-  { id: "mad-jed", from: "Madinah",        to: "Jeddah Airport", sub: "Airport drop-off · approx. 5 hours", prices: { camry: 450, staria: 550, hiace: 650, yukon: 900 } },
-  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",  sub: "Jabal al-Noor, Mina, Arafat & more", prices: { camry: 200, staria: 250, hiace: 300, yukon: 400 } },
-  { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour", sub: "Quba, Qiblatain, Uhud & more", prices: { camry: 200, staria: 250, hiace: 300, yukon: 400 } },
-  { id: "taif",    from: "Makkah",         to: "Taif Day Trip",  sub: "Full day · mountains & rose gardens", prices: { camry: 350, staria: 450, hiace: 550, yukon: 700 } }
+  { id: "jed-mak",     from: "Jeddah Airport", to: "Makkah",         sub: "Airport pickup", prices: { camry: 250, staria: 300, h1: 275, hiace: 350, coaster: 500, yukon: 325 } },
+  { id: "hajj-mak",    from: "Hajj Terminal",  to: "Makkah",         sub: "Hajj Terminal pickup", prices: { camry: 350, staria: 370, h1: 370, hiace: 400, coaster: 600, yukon: 500 } },
+  { id: "mak-jed",     from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 450, yukon: 350 } },
+  { id: "mak-mad",     from: "Makkah",         to: "Madinah",        sub: "Both ways — same rate each way", prices: { camry: 370, staria: 500, h1: 450, hiace: 500, coaster: 800, yukon: 800 } },
+  { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat section", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 400, yukon: 300 } },
+  { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour",     sub: "9 places · 3–4 hours", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 400, yukon: 300 } },
+  { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat section", prices: { camry: 350, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 500 } },
+  { id: "badr",        from: "Madinah",        to: "Badr Ziyarat",   sub: "5 places — see Ziyarat section", prices: { camry: 300, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 500 } },
+  { id: "madapt-hotel", from: "Madinah Airport", to: "Hotel",        sub: "Airport pickup", prices: { camry: 150, staria: 200, h1: 200, hiace: 250, coaster: 350, yukon: 250 } },
+  { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 100, staria: 150, h1: 150, hiace: 200, coaster: 300, yukon: 200 } }
 ];
 
 const state = { vehicle: "camry", route: "jed-mak", step: 1 };
@@ -58,7 +59,7 @@ function renderVehicles() {
         <span class="vehicle-name">${v.name}</span>
         <span class="vehicle-desc" style="display:block">${v.desc}</span>
         <span class="vehicle-cap">${capLine(v)}</span>
-        <span class="vehicle-from" style="display:block">from <strong>${fromPrice(v)} SAR</strong> <span class="demo-tag">demo</span></span>
+        <span class="vehicle-from" style="display:block">from <strong>${fromPrice(v)} SAR</strong></span>
       </span>
     </button>`).join("");
   $$("#vehicleGrid .vehicle-card").forEach(card =>
@@ -75,7 +76,7 @@ function renderRoutes() {
         <span class="route-name" style="display:block">${routeLabel(r)}</span>
         <span class="route-sub" style="display:block">${r.sub}</span>
       </span>
-      <span class="route-price"><strong>${r.prices[state.vehicle]} SAR</strong><small>DEMO RATE</small></span>
+      <span class="route-price"><strong>${r.prices[state.vehicle]} SAR</strong><small>FIXED RATE</small></span>
     </button>`).join("");
   $$("#routeList .route-card").forEach(card =>
     card.addEventListener("click", () => { state.route = card.dataset.route; renderRoutes(); renderSummary(); }));
@@ -88,7 +89,7 @@ function renderSummary() {
       <strong>${vehicle().name}</strong> · ${vehicle().passengers} passengers · ${vehicle().bags} bags<br>
       <span class="summary-route">${routeLabel(route())}</span>
     </div>
-    <div class="summary-price"><strong>${price()} SAR</strong><small>Demo rate · pay on arrival</small></div>`;
+    <div class="summary-price"><strong>${price()} SAR</strong><small>Fixed rate · pay on arrival</small></div>`;
   $("#whatsappBtnLabel").textContent = `Book on WhatsApp — ${price()} SAR`;
 }
 function fillCounts() {
@@ -123,7 +124,7 @@ function renderFleet() {
         <h3 class="fleet-name">${v.name}</h3>
         <p class="fleet-desc">${v.desc}</p>
         <div class="fleet-cap">${capLine(v)}</div>
-        <p class="fleet-from">from <strong>${fromPrice(v)} SAR</strong> <span class="demo-tag">demo</span></p>
+        <p class="fleet-from">from <strong>${fromPrice(v)} SAR</strong></p>
         <button type="button" class="btn btn-gold btn-small fleet-book" data-book-vehicle="${v.id}">Book ${v.name.split(" ").pop()}</button>
       </div>
     </article>`).join("");
@@ -137,7 +138,7 @@ function renderRoutesTable() {
     <button type="button" class="route-row" data-book-route="${r.id}">
       <span class="route-icon">${ICONS.pin}</span>
       <span class="route-row-name">${routeLabel(r)}<small>${r.sub}</small></span>
-      <span class="route-row-price"><strong>${r.prices.camry} SAR</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">DEMO · CAMRY</small></span>
+      <span class="route-row-price"><strong>${r.prices.camry} SAR</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">CAMRY</small></span>
       <span class="route-row-arrow">${ICONS.arrow}</span>
     </button>`).join("");
   $$("[data-book-route]").forEach(b => b.addEventListener("click", () => {
@@ -170,7 +171,7 @@ $("#bookingForm").addEventListener("submit", e => {
     "",
     `Vehicle: ${vehicle().name} (${vehicle().passengers} passengers, ${vehicle().bags} bags)`,
     `Route: ${routeLabel(route())}`,
-    `Rate: ${price()} SAR (demo rate — please confirm final rate)`,
+    `Rate: ${price()} SAR (fixed rate — please confirm)`,
     `Date: ${niceDate}`,
     `Pickup time: ${time}`,
     `Passengers: ${$("#fPassengers").value}`,
