@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a Ride — باب الحرمين Umrah Transport</title>
-<meta name="description" content="Book your private Umrah transfer in three steps: choose vehicle, route and details, then confirm on WhatsApp. Fixed rate shown first, pay on arrival.">
+<meta name="description" content="Book your private Umrah transfer in three steps: choose your destination, vehicle with fixed rate, then your details, and confirm on WhatsApp. Pay on arrival.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,50 +27,75 @@
   <p class="section-kicker">RESERVATION</p>
   <h1 class="section-title section-title-light">Book Your Ride</h1>
   <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-  <p class="section-lead section-lead-light">Three simple steps. Your fixed rate is shown before you share any details.</p>
+  <p class="section-lead section-lead-light">Three simple steps: destination, vehicle with fixed rate, then your details.</p>
 </section>
 <main>
 <section class="section section-ivory page-section" id="booking">
   <div class="container">
     <div class="booking-card">
       <ol class="steps" aria-label="Booking steps">
-        <li class="step-tab is-active" data-step-tab="1"><span class="step-num">1</span><span class="step-label">Vehicle</span></li>
+        <li class="step-tab is-active" data-step-tab="1"><span class="step-num">1</span><span class="step-label">Destination</span></li>
         <li class="step-line" aria-hidden="true"></li>
-        <li class="step-tab" data-step-tab="2"><span class="step-num">2</span><span class="step-label">Route</span></li>
+        <li class="step-tab" data-step-tab="2"><span class="step-num">2</span><span class="step-label">Vehicle</span></li>
         <li class="step-line" aria-hidden="true"></li>
         <li class="step-tab" data-step-tab="3"><span class="step-num">3</span><span class="step-label">Details</span></li>
       </ol>
       <div class="step-panel is-active" data-step-panel="1">
-        <h2 class="panel-title">Choose your vehicle</h2>
-        <div class="vehicle-grid" id="vehicleGrid" role="radiogroup" aria-label="Choose your vehicle"></div>
-        <div class="panel-actions panel-actions-end">
-          <button class="btn btn-green btn-large" type="button" data-next="2">Continue to Route <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 class="panel-title">Where are you travelling?</h2>
+        <p class="panel-note">Select your destination, then press Next to choose your vehicle with rates.</p>
+        <div class="dest-box">
+          <label class="hero-book-row" for="bookFrom"><span>From</span><select id="bookFrom" class="hero-book-select" aria-label="From">
+          <option value="Jeddah Airport" selected>Jeddah Airport</option>
+          <option value="Hajj Terminal">Hajj Terminal</option>
+          <option value="Makkah">Makkah</option>
+          <option value="Madinah">Madinah</option>
+          <option value="Madinah Airport">Madinah Airport</option>
+          <option value="Madinah Hotel">Madinah Hotel</option>
+          </select></label>
+          <label class="hero-book-row" for="bookTo"><span>To</span><select id="bookTo" class="hero-book-select" aria-label="To">
+          <option value="Jeddah Airport">Jeddah Airport</option>
+          <option value="Hajj Terminal">Hajj Terminal</option>
+          <option value="Makkah" selected>Makkah</option>
+          <option value="Madinah">Madinah</option>
+          <option value="Madinah Airport">Madinah Airport</option>
+          <option value="Madinah Hotel">Madinah Hotel</option>
+          <option value="Taif">Taif</option>
+          <option value="Badr">Badr</option>
+          <option value="Makkah Ziyarat">Makkah Ziyarat</option>
+          <option value="Madinah Ziyarat">Madinah Ziyarat</option>
+          <option value="Taif Ziyarat">Taif Ziyarat</option>
+          <option value="Badr Ziyarat">Badr Ziyarat</option>
+          </select></label>
+          <p class="hero-book-msg" id="destMsg" role="status" hidden></p>
+        </div>
+        <div class="panel-actions">
+          <a class="btn btn-outline btn-large" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</a>
+          <button class="btn btn-green btn-large" type="button" id="destNext">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <div class="step-panel" data-step-panel="2">
-        <h2 class="panel-title">Choose your route</h2>
-        <p class="panel-note" id="routeNote"></p>
-        <div class="route-list" id="routeList" role="radiogroup" aria-label="Choose your route"></div>
+        <h2 class="panel-title">Choose your vehicle</h2>
+        <p class="panel-note" id="vehicleNote"></p>
+        <div class="vehicle-grid" id="vehicleGrid" role="radiogroup" aria-label="Choose your vehicle"></div>
         <div class="panel-actions">
           <button class="btn btn-outline btn-large" type="button" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
-          <button class="btn btn-green btn-large" type="button" data-next="3">Continue to Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="btn btn-green btn-large" type="button" data-next="3">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
       <div class="step-panel" data-step-panel="3">
         <h2 class="panel-title">Your details</h2>
+        <p class="panel-note">Fill the full form, then press Book on WhatsApp below — all your data will come to us on WhatsApp.</p>
         <div class="summary-box" id="summaryBox"></div>
         <form id="bookingForm" novalidate>
           <div class="form-grid">
-            <label class="field"><span>Full name *</span><input type="text" id="fName" autocomplete="name" placeholder="Your full name"></label>
-            <label class="field"><span>WhatsApp number *</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+92 300 0000000"></label>
-            <label class="field"><span>Pickup date *</span><input type="date" id="fDate"></label>
-            <label class="field"><span>Pickup time *</span><input type="time" id="fTime"></label>
-            <label class="field"><span>Passengers</span><select id="fPassengers"></select></label>
-            <label class="field"><span>Luggage bags</span><select id="fBags"></select></label>
-            <label class="field field-wide"><span>Pickup location (hotel / terminal)</span><input type="text" id="fPickup" placeholder="e.g. Hotel name, Makkah — or Jeddah Airport Terminal 1"></label>
-            <label class="field field-wide"><span>Drop-off location (hotel)</span><input type="text" id="fDropoff" placeholder="e.g. Hotel name, Madinah"></label>
-            <label class="field"><span>Flight number (if airport pickup)</span><input type="text" id="fFlight" placeholder="e.g. PK 741"></label>
-            <label class="field"><span>Notes</span><input type="text" id="fNotes" placeholder="Child seat, wheelchair, Zamzam…"></label>
+            <label class="field field-wide"><span>Name *</span><input type="text" id="fName" autocomplete="name" placeholder="Your full name"></label>
+            <label class="field field-wide"><span>Pickup point address *</span><input type="text" id="fPickup" autocomplete="street-address" placeholder="e.g. Hotel name and area, Makkah — or Jeddah Airport Terminal 1"></label>
+            <label class="field field-wide"><span>Drop point address *</span><input type="text" id="fDropoff" placeholder="e.g. Hotel name and area, Madinah"></label>
+            <label class="field field-wide"><span>Phone number *</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+92 300 0000000"></label>
+            <label class="field"><span>Number of passengers *</span><select id="fPassengers"></select></label>
+            <label class="field"><span>Date *</span><input type="date" id="fDate"></label>
+            <label class="field"><span>Time *</span><input type="time" id="fTime"></label>
+            <label class="field"><span>Number of bags *</span><select id="fBags"></select></label>
           </div>
           <p class="form-error" id="formError" role="alert" hidden></p>
           <div class="panel-actions">

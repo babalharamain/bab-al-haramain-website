@@ -52,6 +52,8 @@ const capLine = v => `<span>${ICONS.users}${v.passengers} passengers</span><span
 
 /* ---------- render: vehicles ---------- */
 function renderVehicles() {
+  const note = $("#vehicleNote");
+  if (note) note.textContent = state.routeSet ? `Fixed rates for ${routeLabel(route())} — whole car, not per person.` : "";
   $("#vehicleGrid").innerHTML = VEHICLES.map(v => `
     <button type="button" class="vehicle-card${v.id === state.vehicle ? " is-selected" : ""}" data-vehicle="${v.id}" role="radio" aria-checked="${v.id === state.vehicle}">
       <span class="check">${ICONS.check}</span>
@@ -69,6 +71,7 @@ function renderVehicles() {
 
 /* ---------- render: routes ---------- */
 function renderRoutes() {
+  if (!$("#routeList")) return;
   $("#routeNote").textContent = `Fixed rates for the ${vehicle().name} — whole car, not per person.`;
   $("#routeList").innerHTML = ROUTES.map(r => `
     <button type="button" class="route-card${r.id === state.route ? " is-selected" : ""}" data-route="${r.id}" role="radio" aria-checked="${r.id === state.route}">
@@ -103,7 +106,7 @@ function fillCounts() {
 }
 
 /* ---------- steps ---------- */
-function goStep(n) {
+function goStep(n, scroll = true) {
   state.step = n;
   $$("[data-step-panel]").forEach(p => p.classList.toggle("is-active", +p.dataset.stepPanel === n));
   $$("[data-step-tab]").forEach(t => {
@@ -111,7 +114,7 @@ function goStep(n) {
     t.classList.toggle("is-active", s === n);
     t.classList.toggle("is-done", s < n);
   });
-  const bk = $("#booking"); if (bk) bk.scrollIntoView({ behavior: "smooth", block: "start" });
+  const bk = $("#booking"); if (bk && scroll) bk.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $$("[data-next]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.next)));
 $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
@@ -130,7 +133,7 @@ function renderFleet() {
     </article>`).join("");
   $$("[data-book-vehicle]").forEach(b => b.addEventListener("click", () => {
     state.vehicle = b.dataset.bookVehicle;
-    renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); goStep(2);
+    renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); goStep(1);
   }));
 }
 function routeRow(r) {
@@ -158,16 +161,31 @@ function renderFullRates() {
 const bookingForm = $("#bookingForm");
 if (bookingForm) bookingForm.addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim();
+  const name = $("#fName").value.trim();
+  const pickup = $("#fPickup").value.trim(), dropoff = $("#fDropoff").value.trim();
+  const phone = $("#fPhone").value.trim();
+  const passengers = parseInt($("#fPassengers").value, 10);
+  const bags = parseInt($("#fBags").value, 10);
   const date = $("#fDate").value, time = $("#fTime").value;
   const err = $("#formError");
   const missing = [];
   if (!name) missing.push("your name");
-  if (!phone) missing.push("your WhatsApp number");
-  if (!date) missing.push("pickup date");
-  if (!time) missing.push("pickup time");
-  if (missing.length) {
-    err.textContent = `Please add ${missing.join(", ")} so we can confirm your booking.`;
+  if (!pickup) missing.push("pickup point address");
+  if (!dropoff) missing.push("drop point address");
+  if (!phone || phone.replace(/\D/g, "").length < 7) missing.push("a valid phone number");
+  if (!passengers || passengers < 1) missing.push("number of passengers");
+  if (!date) missing.push("date");
+  if (!time) missing.push("time");
+  if (Number.isNaN(bags) || bags < 0) missing.push("number of bags");
+  let problem = "";
+  if (!missing.length && passengers > vehicle().passengers) problem = `The ${vehicle().name} takes up to ${vehicle().passengers} passengers. Please choose a bigger vehicle or fewer passengers.`;
+  if (!missing.length && !problem && bags > vehicle().bags) problem = `The ${vehicle().name} takes up to ${vehicle().bags} bags. Please choose a bigger vehicle or fewer bags.`;
+  if (!missing.length && !problem) {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    if (new Date(date + "T00:00:00") < today) problem = "Please choose a date that is not in the past.";
+  }
+  if (missing.length || problem) {
+    err.textContent = problem || `Please add ${missing.join(", ")} so we can confirm your booking.`;
     err.hidden = false;
     err.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -177,23 +195,21 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   const lines = [
     "Assalamu alaikum, I would like to book a ride with باب الحرمين Umrah Transport.",
     "",
-    `Vehicle: ${vehicle().name} (${vehicle().passengers} passengers, ${vehicle().bags} bags)`,
     `Route: ${routeLabel(route())}`,
+    `Vehicle: ${vehicle().name}`,
     `Rate: ${price()} SAR (fixed rate — please confirm)`,
-    `Date: ${niceDate}`,
-    `Pickup time: ${time}`,
-    `Passengers: ${$("#fPassengers").value}`,
-    `Luggage bags: ${$("#fBags").value}`,
+    "",
     `Name: ${name}`,
-    `WhatsApp: ${phone}`
+    `Pickup point address: ${pickup}`,
+    `Drop point address: ${dropoff}`,
+    `Phone number: ${phone}`,
+    `Number of passengers: ${passengers}`,
+    `Date: ${niceDate}`,
+    `Time: ${time}`,
+    `Number of bags: ${bags}`,
+    "",
+    "Payment: on arrival, as shown on the website. Please confirm my booking. Jazakumullah khairan."
   ];
-  const pickup = $("#fPickup").value.trim(), dropoff = $("#fDropoff").value.trim();
-  const flight = $("#fFlight").value.trim(), notes = $("#fNotes").value.trim();
-  if (pickup) lines.push(`Pickup: ${pickup}`);
-  if (dropoff) lines.push(`Drop-off: ${dropoff}`);
-  if (flight) lines.push(`Flight: ${flight}`);
-  if (notes) lines.push(`Notes: ${notes}`);
-  lines.push("", "Payment: on arrival, as shown on the website. Please confirm my booking. Jazakumullah khairan.");
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 });
 
@@ -207,7 +223,23 @@ const HERO_ROUTE_MAP = {
   "Makkah|Taif": "taif",
   "Madinah|Badr": "badr",
   "Madinah Airport|Madinah Hotel": "madapt-hotel",
-  "Madinah Hotel|Madinah Airport": "hotel-madapt"
+  "Madinah Hotel|Madinah Airport": "hotel-madapt",
+  "Makkah|Makkah Ziyarat": "mak-ziyarat",
+  "Madinah|Madinah Ziyarat": "mad-ziyarat",
+  "Makkah|Taif Ziyarat": "taif",
+  "Madinah|Badr Ziyarat": "badr"
+};
+const ROUTE_DESTINATIONS = {
+  "jed-mak": ["Jeddah Airport", "Makkah"],
+  "hajj-mak": ["Hajj Terminal", "Makkah"],
+  "mak-jed": ["Makkah", "Jeddah Airport"],
+  "mak-mad": ["Makkah", "Madinah"],
+  "mak-ziyarat": ["Makkah", "Makkah Ziyarat"],
+  "mad-ziyarat": ["Madinah", "Madinah Ziyarat"],
+  "taif": ["Makkah", "Taif Ziyarat"],
+  "badr": ["Madinah", "Badr Ziyarat"],
+  "madapt-hotel": ["Madinah Airport", "Madinah Hotel"],
+  "hotel-madapt": ["Madinah Hotel", "Madinah Airport"]
 };
 function initHeroBook() {
   const fromEl = $("#heroFrom"), toEl = $("#heroTo"), btn = $("#heroBookBtn"), msg = $("#heroBookMsg");
@@ -217,7 +249,7 @@ function initHeroBook() {
     const routeId = HERO_ROUTE_MAP[`${from}|${to}`];
     if (routeId) {
       btn.href = `book.html?route=${routeId}`;
-      btn.textContent = "Continue to Booking";
+      btn.textContent = "Next";
       if (msg) { msg.hidden = true; msg.innerHTML = ""; }
     } else {
       const text = encodeURIComponent(`Assalamu alaikum, I would like to book a ride from ${from} to ${to} with باب الحرمين Umrah Transport. Please confirm the rate.`);
@@ -235,6 +267,35 @@ function initHeroBook() {
 }
 initHeroBook();
 
+/* ---------- booking step 1: destination ---------- */
+function initDestinationStep() {
+  const fromEl = $("#bookFrom"), toEl = $("#bookTo"), nextBtn = $("#destNext"), msg = $("#destMsg");
+  if (!fromEl || !toEl || !nextBtn) return;
+  if (state.routeSet && ROUTE_DESTINATIONS[state.route]) {
+    [fromEl.value, toEl.value] = ROUTE_DESTINATIONS[state.route];
+  }
+  const sync = () => {
+    const routeId = HERO_ROUTE_MAP[`${fromEl.value}|${toEl.value}`];
+    if (routeId) {
+      state.route = routeId; state.routeSet = true;
+      if (msg) { msg.hidden = true; msg.innerHTML = ""; }
+    } else {
+      state.routeSet = false;
+      if (msg) {
+        const text = encodeURIComponent(`Assalamu alaikum, I would like to book a ride from ${fromEl.value} to ${toEl.value} with باب الحرمين Umrah Transport. Please confirm the rate.`);
+        msg.innerHTML = `No fixed online rate for ${fromEl.value} → ${toEl.value} yet. Message us on <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${text}" target="_blank" rel="noopener">WhatsApp</a> and we will confirm the rate, or choose another destination.`;
+        msg.hidden = false;
+      }
+    }
+    renderVehicles(); renderRoutes(); renderSummary();
+    return routeId;
+  };
+  fromEl.addEventListener("change", sync);
+  toEl.addEventListener("change", sync);
+  nextBtn.addEventListener("click", () => { if (sync()) goStep(2); });
+  sync();
+}
+
 /* ---------- misc / page init ---------- */
 const waChat = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Assalamu alaikum, I have a question about booking with باب الحرمين Umrah Transport.")}`;
 const floatBtn = $("#floatWhatsapp");
@@ -244,7 +305,12 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 const dateEl = $("#fDate");
 if (dateEl) dateEl.min = new Date().toISOString().slice(0, 10);
 
-if ($("#vehicleGrid")) { renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); }
+if ($("#vehicleGrid")) {
+  renderVehicles(); renderRoutes(); renderSummary(); fillCounts();
+  const routePreselected = state.routeSet;
+  initDestinationStep();
+  goStep(routePreselected ? 2 : 1, false);
+}
 if ($("#fleetGrid")) renderFleet();
 renderPopular();
 renderFullRates();

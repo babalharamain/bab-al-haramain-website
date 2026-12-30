@@ -435,3 +435,8 @@ a{color:inherit;text-decoration:none}
 /* improve-4: always-visible floating WhatsApp */
 .float-whatsapp{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));border:2px solid var(--gold-light,#e8cf8f)}
 @media(max-width:560px){.float-whatsapp{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}}
+
+/* booking step 1: destination */
+.dest-box{max-width:560px;margin:26px auto 0}
+.dest-box .hero-book-row{border-color:var(--line)}
+.dest-box .hero-book-msg{margin-top:14px}
