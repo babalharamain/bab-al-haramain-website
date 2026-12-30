@@ -218,8 +218,3 @@ $$("[data-tour-tab]").forEach(tab => tab.addEventListener("click", () => {
 const tourParam = params.get("tour");
 if (tourParam) { const t = $(`[data-tour-tab="${tourParam}"]`); if (t) t.click(); }
 
-if (floatBtn) {
-  const toggleFloat = () => floatBtn.classList.toggle("is-visible", window.scrollY > 560);
-  window.addEventListener("scroll", toggleFloat, { passive: true });
-  toggleFloat();
-}

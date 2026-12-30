@@ -223,7 +223,7 @@ a{color:inherit;text-decoration:none}
 .footer-bottom{border-top:1px solid rgba(201,162,75,.18);text-align:center;padding:20px 4%;font-size:13px;color:#8d866e}
 
 /* floating whatsapp — sits clear of content, body has bottom padding */
-.float-whatsapp{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s;position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#27c463,var(--whatsapp-dark));color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85)}
+.float-whatsapp{opacity:1;pointer-events:auto;transition:transform .25s;position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#27c463,var(--whatsapp-dark));color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85)}
 .float-whatsapp svg{width:30px;height:30px}
 .float-whatsapp:hover{transform:translateY(-2px)}
 
@@ -275,7 +275,6 @@ a{color:inherit;text-decoration:none}
   .float-whatsapp{width:54px;height:54px;right:14px;bottom:14px}
 }
 
-.float-whatsapp.is-visible{opacity:1;pointer-events:auto;transform:none}
 
 .ziyarat-places{margin-top:12px;border-top:1px solid rgba(201,162,75,.28);padding-top:10px}
 .ziyarat-places summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--gold-light);list-style:none}
@@ -424,3 +423,7 @@ a{color:inherit;text-decoration:none}
   .page-hero,.policy-hero{padding:182px 0 52px}
 }
 .page-hero,.policy-hero{padding-left:5%;padding-right:5%}
+
+/* improve-4: always-visible floating WhatsApp */
+.float-whatsapp{right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));border:2px solid var(--gold-light,#e8cf8f)}
+@media(max-width:560px){.float-whatsapp{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}}
