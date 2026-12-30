@@ -377,3 +377,50 @@ a{color:inherit;text-decoration:none}
 .brand-logo{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid rgba(201,162,75,.45);flex:0 0 auto}
 .footer-logo{width:150px;height:150px;object-fit:cover;border-radius:18px;border:1px solid rgba(201,162,75,.35);margin-bottom:12px}
 @media(max-width:560px){.brand-logo{width:40px;height:40px;border-radius:10px}.footer-logo{width:132px;height:132px}}
+
+/* ---------- Design 1 restyle (chosen 2026-12-30) ---------- */
+.site-header{background:linear-gradient(180deg,#04231a,#032018);backdrop-filter:none;border-bottom:1px solid rgba(201,162,75,.35)}
+.header-row .brand-name{color:var(--gold-light)}
+.tab{border-radius:12px 12px 0 0}
+.tab.is-active{background:var(--ivory);color:var(--green-900)}
+.hero{min-height:100svh;align-items:flex-start}
+.hero-bg{background-position:center 58%}
+.hero-overlay{background:linear-gradient(180deg,rgba(3,32,24,.42) 0%,rgba(3,32,24,.08) 30%,rgba(3,32,24,.30) 58%,rgba(3,32,24,.88) 100%)}
+.hero-content{width:min(680px,92%);padding:178px 0 64px}
+.hero-name{color:var(--gold-light);font-size:clamp(52px,14.2vw,108px);line-height:1.25;margin:0;text-shadow:0 8px 38px rgba(0,0,0,.65)}
+.hero-title{font-family:'Inter',system-ui,sans-serif;font-size:clamp(19px,5.4vw,34px);font-weight:800;letter-spacing:.38em;text-indent:.38em;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.6)}
+.hero .ornament{margin:18px auto 14px}
+.hero .ornament span{width:110px}
+.hero-places{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(19px,5.1vw,30px);white-space:nowrap;font-weight:600;letter-spacing:.02em;text-indent:0;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.hero-lead{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(19px,5vw,25px);margin-top:6px;color:rgba(255,255,255,.95)}
+.hero-points{margin-top:24px;gap:10px}
+.hero-points li{background:rgba(3,32,24,.82);border:1.5px solid var(--gold);color:var(--gold-light);padding:10px 20px;font-size:15px;font-weight:800;backdrop-filter:none}
+.hero-book-card{background:var(--ivory);border:1.5px solid var(--gold);border-radius:26px;box-shadow:0 24px 55px rgba(0,0,0,.42);padding:26px clamp(18px,4vw,34px) 28px;margin:34px auto 0;max-width:560px;color:var(--ink)}
+.hero-book-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,8vw,42px);font-weight:700;color:var(--green-900);line-height:1.1}
+.hero-book-card .ornament{margin:12px auto 18px}
+.hero-book-card .ornament span{width:74px}
+.hero-book-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;margin-top:12px;text-align:left;transition:border-color .15s}
+.hero-book-row:hover{border-color:var(--gold)}
+.hero-book-row span{font-weight:700;color:var(--gold-dark);font-size:15px}
+.hero-book-row strong{font-size:17px;color:var(--green-900)}
+.hero-book-btn{width:100%;margin-top:16px;font-size:17px;padding:16px 24px}
+.hero-vehicles{margin-top:28px;color:var(--gold-light);font-weight:800;font-size:clamp(13px,3.8vw,16px);text-shadow:0 3px 16px rgba(0,0,0,.7)}
+.hero-phone{margin-top:8px;font-size:clamp(20px,5.6vw,27px);font-weight:800;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.7)}
+/* photographic page heroes, arch gold frame accent */
+.page-hero,.policy-hero{position:relative;overflow:hidden;background:var(--green-950);padding:196px 0 66px}
+.page-hero::before,.policy-hero::before{content:"";position:absolute;inset:0;background:url('assets/hero.webp') center 60%/cover no-repeat;opacity:.55}
+.page-hero::after,.policy-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,32,24,.72),rgba(3,32,24,.38) 55%,rgba(3,32,24,.94))}
+.page-hero>* ,.policy-hero>*{position:relative;z-index:2}
+.page-hero .section-title,.policy-hero .section-title{text-shadow:0 5px 28px rgba(0,0,0,.65)}
+.page-hero .section-lead,.policy-hero .section-lead{text-shadow:0 2px 14px rgba(0,0,0,.7)}
+/* ivory cards + gold accents everywhere */
+.booking-card{background:var(--ivory);border:1.5px solid var(--gold)}
+.vehicle-card,.service-card,.why-card,.faq-list details{background:#fffdf7}
+.fleet-card,.tour-box,.ziyarat-card{background:linear-gradient(180deg,rgba(250,246,236,.07),rgba(250,246,236,.03));border-color:rgba(201,162,75,.5)}
+.section-ivory{background:linear-gradient(180deg,var(--ivory),var(--ivory-2))}
+@media(max-width:560px){
+  .hero-content{padding:158px 0 52px}
+  .hero-points li{padding:9px 15px;font-size:13.5px}
+  .page-hero,.policy-hero{padding:182px 0 52px}
+}
+.page-hero,.policy-hero{padding-left:5%;padding-right:5%}
