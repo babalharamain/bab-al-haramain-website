@@ -19,9 +19,17 @@ const VEHICLES = [
 /* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
 const ROUTES = [
   { id: "jed-mak",     from: "Jeddah Airport", to: "Makkah",         sub: "Airport pickup", prices: { camry: 250, staria: 300, h1: 275, hiace: 350, coaster: 500, yukon: 500 } },
+  /* Proposed rates quoted to Aji 2026-12-30 — awaiting his approval, not live yet:
+     jed-mad, jedcity-mak, mak-jedcity, mak-madapt, mad-jed, madapt-mak */
+  { id: "jed-mad",     from: "Jeddah Airport", to: "Madinah",        sub: "Airport pickup", prices: { camry: 450, staria: 550, h1: 500, hiace: 600, coaster: 850, yukon: 900 } },
+  { id: "jedcity-mak", from: "Jeddah City",    to: "Makkah",         sub: "City pickup", prices: { camry: 200, staria: 250, h1: 225, hiace: 300, coaster: 450, yukon: 450 } },
   { id: "hajj-mak",    from: "Hajj Terminal",  to: "Makkah",         sub: "Hajj Terminal pickup", prices: { camry: 350, staria: 370, h1: 370, hiace: 400, coaster: 600, yukon: 600 } },
   { id: "mak-jed",     from: "Makkah",         to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 200, staria: 250, h1: 200, hiace: 250, coaster: 450, yukon: 400 } },
+  { id: "mak-jedcity", from: "Makkah",         to: "Jeddah City",    sub: "City drop-off", prices: { camry: 150, staria: 200, h1: 175, hiace: 225, coaster: 400, yukon: 350 } },
   { id: "mak-mad",     from: "Makkah",         to: "Madinah",        sub: "Both ways — same rate each way", prices: { camry: 399, staria: 500, h1: 450, hiace: 550, coaster: 800, yukon: 850 } },
+  { id: "mak-madapt",  from: "Makkah",         to: "Madinah Airport", sub: "Airport drop-off", prices: { camry: 450, staria: 550, h1: 500, hiace: 600, coaster: 850, yukon: 900 } },
+  { id: "mad-jed",     from: "Madinah",        to: "Jeddah Airport", sub: "Airport drop-off", prices: { camry: 400, staria: 500, h1: 450, hiace: 550, coaster: 800, yukon: 850 } },
+  { id: "madapt-mak",  from: "Madinah Airport", to: "Makkah",        sub: "Airport pickup", prices: { camry: 450, staria: 550, h1: 500, hiace: 600, coaster: 850, yukon: 900 } },
   { id: "mak-ziyarat", from: "Makkah Ziyarat", to: "Full tour",      sub: "12 places — see Ziyarat page", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
   { id: "mad-ziyarat", from: "Madinah Ziyarat", to: "Full tour",     sub: "9 places · 3–4 hours", prices: { camry: 200, staria: 250, h1: 230, hiace: 300, coaster: 450, yukon: 450 } },
   { id: "taif",        from: "Taif Ziyarat",   to: "Full tour",      sub: "5 places — see Ziyarat page", prices: { camry: 400, staria: 400, h1: 400, hiace: 500, coaster: 600, yukon: 700 } },
@@ -221,15 +229,21 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
    ("both ways — same rate each way"), offered in both directions. */
 const DESTINATION_PAIRS = [
   { from: "Jeddah Airport",  to: "Makkah",          routeId: "jed-mak" },
+  { from: "Jeddah Airport",  to: "Madinah",         routeId: "jed-mad" },
+  { from: "Jeddah City",     to: "Makkah",          routeId: "jedcity-mak" },
   { from: "Hajj Terminal",   to: "Makkah",          routeId: "hajj-mak" },
   { from: "Makkah",          to: "Jeddah Airport",  routeId: "mak-jed" },
+  { from: "Makkah",          to: "Jeddah City",     routeId: "mak-jedcity" },
   { from: "Makkah",          to: "Madinah",         routeId: "mak-mad" },
+  { from: "Makkah",          to: "Madinah Airport", routeId: "mak-madapt" },
   { from: "Madinah",         to: "Makkah",          routeId: "mak-mad" },
+  { from: "Madinah",         to: "Jeddah Airport",  routeId: "mad-jed" },
   { from: "Makkah",          to: "Makkah Ziyarat",  routeId: "mak-ziyarat" },
   { from: "Madinah",         to: "Madinah Ziyarat", routeId: "mad-ziyarat" },
   { from: "Makkah",          to: "Taif Ziyarat",    routeId: "taif" },
   { from: "Madinah",         to: "Badr Ziyarat",    routeId: "badr" },
   { from: "Madinah Airport", to: "Madinah Hotel",   routeId: "madapt-hotel" },
+  { from: "Madinah Airport", to: "Makkah",          routeId: "madapt-mak" },
   { from: "Madinah Hotel",   to: "Madinah Airport", routeId: "hotel-madapt" }
 ];
 const FROM_PLACES = [...new Set(DESTINATION_PAIRS.map(p => p.from))];
