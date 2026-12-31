@@ -60,10 +60,11 @@ const capLine = v => `<span>${ICONS.users}${v.passengers} passengers</span><span
 
 /* ---------- render: vehicles ---------- */
 function renderVehicles() {
+  $("#vehicleGrid")?.removeAttribute("aria-busy");
   const note = $("#vehicleNote");
   if (note) note.textContent = state.routeSet ? `Fixed rates for ${routeLabel(route())} — whole car, not per person.` : "";
   $("#vehicleGrid").innerHTML = VEHICLES.map(v => `
-    <button type="button" class="vehicle-card${v.id === state.vehicle ? " is-selected" : ""}" data-vehicle="${v.id}" role="radio" aria-checked="${v.id === state.vehicle}">
+    <button type="button" class="vehicle-card${v.id === state.vehicle ? " is-selected" : ""}" data-vehicle="${v.id}" data-tilt-card role="radio" aria-checked="${v.id === state.vehicle}">
       <span class="check">${ICONS.check}</span>
       <span class="vehicle-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></span>
       <span class="vehicle-body">
@@ -114,23 +115,78 @@ function fillCounts() {
 }
 
 /* ---------- steps ---------- */
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function goStep(n, scroll = true) {
+  const previous = state.step;
   state.step = n;
-  $$("[data-step-panel]").forEach(p => p.classList.toggle("is-active", +p.dataset.stepPanel === n));
+  $$("[data-step-panel]").forEach(p => {
+    const active = +p.dataset.stepPanel === n;
+    p.classList.toggle("is-active", active);
+    p.classList.toggle("from-right", active && n > previous);
+    p.classList.toggle("from-left", active && n < previous);
+  });
   $$("[data-step-tab]").forEach(t => {
     const s = +t.dataset.stepTab;
     t.classList.toggle("is-active", s === n);
     t.classList.toggle("is-done", s < n);
   });
-  const bk = $("#booking"); if (bk && scroll) bk.scrollIntoView({ behavior: "smooth", block: "start" });
+  const bk = $("#booking"); if (bk && scroll) bk.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
 }
-$$("[data-next]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.next)));
+
+function runButtonProgress(button, done, delay = 460) {
+  if (!button || prefersReducedMotion || button.classList.contains("is-progressing")) {
+    if (button?.classList.contains("is-progressing")) return;
+    done();
+    return;
+  }
+  if (!button.querySelector(".btn-progress-fill")) {
+    const fill = document.createElement("span");
+    fill.className = "btn-progress-fill";
+    fill.setAttribute("aria-hidden", "true");
+    button.prepend(fill);
+  }
+  button.classList.add("is-progressing");
+  button.setAttribute("aria-busy", "true");
+  window.setTimeout(() => {
+    button.classList.remove("is-progressing");
+    button.classList.add("is-progress-done");
+    button.removeAttribute("aria-busy");
+    done();
+    window.setTimeout(() => button.classList.remove("is-progress-done"), 520);
+  }, delay);
+}
+
+function showVehicleSkeleton() {
+  const grid = $("#vehicleGrid");
+  if (!grid || prefersReducedMotion) return;
+  grid.setAttribute("aria-busy", "true");
+  grid.innerHTML = Array.from({ length: 6 }, () => `
+    <div class="vehicle-skeleton" aria-hidden="true">
+      <span class="skeleton-photo"></span>
+      <span class="skeleton-line skeleton-line-wide"></span>
+      <span class="skeleton-line"></span>
+      <span class="skeleton-line skeleton-line-price"></span>
+    </div>`).join("");
+}
+
+$$("[data-next]").forEach(b => b.addEventListener("click", () =>
+  runButtonProgress(b, () => goStep(+b.dataset.next))));
 $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.back)));
 
 /* ---------- fleet + popular routes ---------- */
+const FAVOURITE_KEY = "bab-al-haramain-favourite-vehicles";
+function favouriteVehicles() {
+  try { return new Set(JSON.parse(localStorage.getItem(FAVOURITE_KEY) || "[]")); }
+  catch { return new Set(); }
+}
 function renderFleet() {
+  const favourites = favouriteVehicles();
   $("#fleetGrid").innerHTML = VEHICLES.map(v => `
-    <article class="fleet-card">
+    <article class="fleet-card" data-tilt-card>
+      <button type="button" class="liquid-heart${favourites.has(v.id) ? " is-favourite" : ""}" data-favourite="${v.id}" aria-pressed="${favourites.has(v.id)}" aria-label="${favourites.has(v.id) ? "Remove" : "Save"} ${v.name} as favourite">
+        <span class="liquid-heart-shape" aria-hidden="true"><span class="liquid-heart-fill"></span><span class="liquid-heart-wave"></span></span>
+        <span class="liquid-heart-drops" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
       <div class="fleet-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></div>
       <div class="fleet-body">
         <h3 class="fleet-name">${v.name}</h3>
@@ -142,6 +198,20 @@ function renderFleet() {
   $$("[data-book-vehicle]").forEach(b => b.addEventListener("click", () => {
     state.vehicle = b.dataset.bookVehicle;
     renderVehicles(); renderRoutes(); renderSummary(); fillCounts(); goStep(1);
+  }));
+  $$("[data-favourite]").forEach(button => button.addEventListener("click", () => {
+    const favourites = favouriteVehicles();
+    const id = button.dataset.favourite;
+    const vehicleName = VEHICLES.find(v => v.id === id)?.name || "Vehicle";
+    if (favourites.has(id)) favourites.delete(id); else favourites.add(id);
+    try { localStorage.setItem(FAVOURITE_KEY, JSON.stringify([...favourites])); } catch {}
+    const active = favourites.has(id);
+    button.classList.toggle("is-favourite", active);
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", `${active ? "Remove" : "Save"} ${vehicleName} as favourite`);
+    button.classList.remove("is-popping");
+    void button.offsetWidth;
+    button.classList.add("is-popping");
   }));
 }
 function routeRow(r) {
@@ -218,6 +288,23 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
     "",
     "Payment: on arrival, as shown on the website. Please confirm my booking. Jazakumullah khairan."
   ];
+  const submitButton = bookingForm.querySelector('button[type="submit"]');
+  if (submitButton && !prefersReducedMotion) {
+    if (!submitButton.querySelector(".btn-progress-fill")) {
+      const fill = document.createElement("span");
+      fill.className = "btn-progress-fill";
+      fill.setAttribute("aria-hidden", "true");
+      submitButton.prepend(fill);
+    }
+    submitButton.classList.add("is-progressing");
+    submitButton.setAttribute("aria-busy", "true");
+    $("#whatsappBtnLabel").textContent = "Opening WhatsApp…";
+    window.setTimeout(() => {
+      submitButton.classList.remove("is-progressing");
+      submitButton.removeAttribute("aria-busy");
+      renderSummary();
+    }, 900);
+  }
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
 });
 
@@ -282,8 +369,13 @@ function destinationNote(pair) {
   if (!btn) return;
   initDestinationPicker($("#heroFrom"), $("#heroTo"), "jed-mak", pair => {
     btn.href = `book.html?route=${pair.routeId}`;
-    btn.textContent = "Next";
+    if (!btn.querySelector(".btn-progress-label")) btn.innerHTML = '<span class="btn-progress-label">Next</span>';
     if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
+  });
+  btn.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    runButtonProgress(btn, () => { window.location.href = btn.href; }, 420);
   });
 })();
 
@@ -296,7 +388,14 @@ function initDestinationStep() {
     if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
     renderVehicles(); renderRoutes(); renderSummary();
   });
-  nextBtn.addEventListener("click", () => goStep(2));
+  nextBtn.addEventListener("click", () => {
+    if (prefersReducedMotion) { renderVehicles(); goStep(2); return; }
+    showVehicleSkeleton();
+    runButtonProgress(nextBtn, () => {
+      goStep(2);
+      window.setTimeout(renderVehicles, 360);
+    }, 420);
+  });
 }
 
 /* ---------- misc / page init ---------- */
@@ -326,3 +425,270 @@ $$("[data-tour-tab]").forEach(tab => tab.addEventListener("click", () => {
 const tourParam = params.get("tour");
 if (tourParam) { const t = $(`[data-tour-tab="${tourParam}"]`); if (t) t.click(); }
 
+
+/* ---------- professional transitions (reel adaptations) ---------- */
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)");
+
+/* Tab pill glide: main navigation + Ziyarat tour tabs. */
+function initPillTabs(containerSelector, tabSelector, pillClass, storageKey = "") {
+  const container = $(containerSelector);
+  if (!container) return;
+  const tabs = $$(tabSelector, container);
+  if (!tabs.length) return;
+  const pill = document.createElement("span");
+  pill.className = pillClass;
+  pill.setAttribute("aria-hidden", "true");
+  container.prepend(pill);
+  container.classList.add("has-pill");
+  const activeTab = () => tabs.find(tab => tab.classList.contains("is-active")) || tabs[0];
+  const movePill = (tab, instant = false) => {
+    if (!tab) return;
+    if (instant || prefersReducedMotion) pill.classList.add("no-transition");
+    pill.style.width = `${tab.offsetWidth}px`;
+    pill.style.height = `${tab.offsetHeight}px`;
+    pill.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
+    if (instant || prefersReducedMotion) requestAnimationFrame(() => pill.classList.remove("no-transition"));
+  };
+
+  let startTab = activeTab();
+  if (storageKey) {
+    try {
+      const previous = Number(sessionStorage.getItem(storageKey));
+      if (Number.isInteger(previous) && tabs[previous] && tabs[previous] !== startTab) {
+        movePill(tabs[previous], true);
+        requestAnimationFrame(() => requestAnimationFrame(() => movePill(startTab)));
+      } else {
+        movePill(startTab, true);
+      }
+    } catch { movePill(startTab, true); }
+  } else {
+    movePill(startTab, true);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("pointerenter", () => { if (finePointer.matches) movePill(tab); });
+    tab.addEventListener("focus", () => movePill(tab));
+    tab.addEventListener("click", event => {
+      movePill(tab);
+      if (!storageKey) {
+        requestAnimationFrame(() => movePill(activeTab()));
+        return;
+      }
+      try { sessionStorage.setItem(storageKey, String(index)); } catch {}
+      const href = tab.getAttribute("href");
+      if (!href || prefersReducedMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      window.setTimeout(() => { window.location.href = href; }, 240);
+    });
+  });
+  container.addEventListener("pointerleave", () => movePill(activeTab()));
+  container.addEventListener("focusout", event => {
+    if (!container.contains(event.relatedTarget)) movePill(activeTab());
+  });
+  window.addEventListener("resize", () => movePill(activeTab(), true), { passive: true });
+  if (document.fonts?.ready) document.fonts.ready.then(() => movePill(activeTab(), true));
+}
+initPillTabs(".tab-bar", ".tab", "tab-pill", "bab-al-haramain-previous-tab");
+initPillTabs(".tour-tabs", ".tour-tab", "tour-pill");
+
+/* Search expand + origin-aware suggestions + compact squash toggle. */
+(function initRateTools() {
+  const search = $("#routeSearch");
+  const searchButton = $("#routeSearchBtn");
+  const input = $("#routeSearchInput");
+  const clear = $("#routeSearchClear");
+  const suggestions = $("#routeSuggestions");
+  const status = $("#routeSearchStatus");
+  const tableWrap = $("#fullRates");
+  const compactToggle = $("#compactRatesToggle");
+  if (!search || !searchButton || !input || !tableWrap) return;
+
+  const rows = () => $$("tbody tr", tableWrap);
+  const applyFilter = () => {
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+    rows().forEach(row => {
+      const show = !query || row.textContent.toLowerCase().includes(query);
+      row.hidden = !show;
+      if (show) visible += 1;
+    });
+    clear.hidden = !query;
+    suggestions.hidden = !search.classList.contains("is-open") || Boolean(query);
+    status.textContent = query
+      ? (visible ? `${visible} route${visible === 1 ? "" : "s"} found for “${input.value.trim()}”.` : `No route found for “${input.value.trim()}”. Try Makkah, Madinah or Airport.`)
+      : "";
+  };
+  const setSearchOpen = open => {
+    search.classList.toggle("is-open", open);
+    searchButton.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const buttonRect = searchButton.getBoundingClientRect();
+      const searchRect = search.getBoundingClientRect();
+      suggestions.style.transformOrigin = `${buttonRect.left - searchRect.left + buttonRect.width / 2}px 0`;
+      suggestions.hidden = Boolean(input.value.trim());
+      window.setTimeout(() => input.focus(), prefersReducedMotion ? 0 : 180);
+    } else {
+      suggestions.hidden = true;
+      input.value = "";
+      applyFilter();
+    }
+  };
+  searchButton.addEventListener("click", () => setSearchOpen(!search.classList.contains("is-open")));
+  input.addEventListener("input", applyFilter);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Escape") { setSearchOpen(false); searchButton.focus(); }
+  });
+  clear.addEventListener("click", () => { input.value = ""; applyFilter(); input.focus(); });
+  $$("[data-route-query]", suggestions).forEach(button => button.addEventListener("click", () => {
+    input.value = button.dataset.routeQuery;
+    applyFilter();
+    input.focus();
+  }));
+
+  if (compactToggle) {
+    const setCompact = compact => {
+      compactToggle.setAttribute("aria-checked", String(compact));
+      tableWrap.classList.toggle("is-compact", compact);
+      try { localStorage.setItem("bab-al-haramain-compact-rates", compact ? "1" : "0"); } catch {}
+    };
+    try { setCompact(localStorage.getItem("bab-al-haramain-compact-rates") === "1"); } catch {}
+    compactToggle.addEventListener("click", () => {
+      compactToggle.classList.remove("is-squashing");
+      void compactToggle.offsetWidth;
+      compactToggle.classList.add("is-squashing");
+      setCompact(compactToggle.getAttribute("aria-checked") !== "true");
+    });
+  }
+})();
+
+/* Origin-aware FAQ expansion: the answer grows from the tapped point. */
+$$(".faq-list details").forEach(details => {
+  const summary = $("summary", details);
+  const answer = $("p", details);
+  if (!summary || !answer) return;
+  summary.addEventListener("click", event => {
+    const rect = details.getBoundingClientRect();
+    const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
+    const y = event.clientY ? event.clientY - rect.top : 24;
+    answer.style.transformOrigin = `${x}px ${Math.max(0, y - summary.offsetHeight)}px`;
+    answer.classList.remove("origin-open");
+    void answer.offsetWidth;
+    answer.classList.add("origin-open");
+  });
+});
+
+/* Magnetic primary buttons + velocity tilt, desktop fine-pointer only. */
+if (finePointer.matches && !prefersReducedMotion) {
+  $$(".btn-large, .header-wa, .fleet-book").forEach(button => {
+    button.classList.add("magnetic-btn");
+    button.addEventListener("pointermove", event => {
+      const rect = button.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      button.style.setProperty("--magnetic-x", `${(x * 7).toFixed(2)}px`);
+      button.style.setProperty("--magnetic-y", `${(y * 5 - 2).toFixed(2)}px`);
+    });
+    button.addEventListener("pointerleave", () => {
+      button.style.setProperty("--magnetic-x", "0px");
+      button.style.setProperty("--magnetic-y", "0px");
+    });
+  });
+
+  let lastPointer = null;
+  let tiltFrame = 0;
+  document.addEventListener("pointermove", event => {
+    const card = event.target.closest?.("[data-tilt-card], .service-card, .why-card");
+    if (!card) { lastPointer = null; return; }
+    const now = performance.now();
+    const velocityX = lastPointer ? (event.clientX - lastPointer.x) / Math.max(1, now - lastPointer.time) : 0;
+    const velocityY = lastPointer ? (event.clientY - lastPointer.y) / Math.max(1, now - lastPointer.time) : 0;
+    lastPointer = { x: event.clientX, y: event.clientY, time: now };
+    if (tiltFrame) return;
+    tiltFrame = requestAnimationFrame(() => {
+      tiltFrame = 0;
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = Math.max(-5, Math.min(5, px * 6 + velocityX * 2.2));
+      const rotateX = Math.max(-5, Math.min(5, -py * 6 - velocityY * 2.2));
+      card.classList.add("velocity-tilt");
+      card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+    });
+  }, { passive: true });
+  document.addEventListener("pointerout", event => {
+    const card = event.target.closest?.("[data-tilt-card], .service-card, .why-card");
+    if (card && !card.contains(event.relatedTarget)) {
+      card.classList.remove("velocity-tilt");
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+      lastPointer = null;
+    }
+  }, { passive: true });
+}
+
+/* Hold to confirm clearing booking details. */
+(function initHoldReset() {
+  const button = $("#holdReset");
+  const status = $("#holdResetStatus");
+  const form = $("#bookingForm");
+  if (!button || !form) return;
+  const holdMs = 900;
+  let startedAt = 0;
+  let frame = 0;
+  let completed = false;
+  const setProgress = value => button.style.setProperty("--hold-progress", String(Math.max(0, Math.min(1, value))));
+  const cancel = () => {
+    if (completed) return;
+    cancelAnimationFrame(frame);
+    startedAt = 0;
+    button.classList.remove("is-holding");
+    setProgress(0);
+    if (status) status.textContent = "Press and hold if you want to start the details again.";
+  };
+  const complete = () => {
+    completed = true;
+    cancelAnimationFrame(frame);
+    ["fName", "fPickup", "fDropoff", "fPhone", "fDate", "fTime"].forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.value = "";
+    });
+    fillCounts();
+    const error = $("#formError");
+    if (error) error.hidden = true;
+    button.classList.remove("is-holding");
+    button.classList.add("is-complete");
+    setProgress(1);
+    $(".hold-reset-label", button).textContent = "Details cleared";
+    if (status) status.textContent = "Details cleared. Route and vehicle are unchanged.";
+    window.setTimeout(() => {
+      completed = false;
+      button.classList.remove("is-complete");
+      $(".hold-reset-label", button).textContent = "Hold to clear details";
+      setProgress(0);
+    }, 1600);
+  };
+  const tick = now => {
+    const progress = (now - startedAt) / holdMs;
+    setProgress(progress);
+    if (progress >= 1) complete();
+    else frame = requestAnimationFrame(tick);
+  };
+  const start = event => {
+    if (completed || (event.type === "keydown" && event.repeat)) return;
+    if (event.type === "keydown" && ![" ", "Enter"].includes(event.key)) return;
+    event.preventDefault();
+    startedAt = performance.now();
+    button.classList.add("is-holding");
+    if (status) status.textContent = "Keep holding to clear the details…";
+    frame = requestAnimationFrame(tick);
+  };
+  button.addEventListener("pointerdown", start);
+  button.addEventListener("pointerup", cancel);
+  button.addEventListener("pointerleave", cancel);
+  button.addEventListener("pointercancel", cancel);
+  button.addEventListener("keydown", start);
+  button.addEventListener("keyup", cancel);
+  button.addEventListener("blur", cancel);
+  button.addEventListener("contextmenu", event => event.preventDefault());
+})();

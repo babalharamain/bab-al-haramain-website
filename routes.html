@@ -32,6 +32,28 @@
 <main>
 <section class="section section-ivory page-section">
   <div class="container">
+    <div class="rate-tools" aria-label="Rate table tools">
+      <div class="route-search" id="routeSearch">
+        <button class="route-search-btn" id="routeSearchBtn" type="button" aria-expanded="false" aria-controls="routeSearchInput routeSuggestions" aria-label="Search routes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Search routes</span>
+        </button>
+        <input id="routeSearchInput" type="search" placeholder="Makkah, Madinah, airport…" aria-label="Search routes and rates" autocomplete="off">
+        <button class="route-search-clear" id="routeSearchClear" type="button" aria-label="Clear route search" hidden>×</button>
+        <div class="route-suggestions" id="routeSuggestions" hidden>
+          <span>Popular searches</span>
+          <button type="button" data-route-query="Makkah">Makkah</button>
+          <button type="button" data-route-query="Madinah">Madinah</button>
+          <button type="button" data-route-query="Airport">Airport</button>
+          <button type="button" data-route-query="Ziyarat">Ziyarat</button>
+        </div>
+      </div>
+      <div class="compact-toggle-wrap">
+        <span id="compactRatesLabel">Compact rates</span>
+        <button class="squash-toggle" id="compactRatesToggle" type="button" role="switch" aria-checked="false" aria-labelledby="compactRatesLabel"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <p class="route-search-status" id="routeSearchStatus" role="status" aria-live="polite"></p>
     <div class="rate-table-wrap" id="fullRates"></div>
     <p class="rate-note">All prices in SAR, per vehicle. Final rate confirmed on WhatsApp before booking. No advance payment — pay the driver on arrival.</p>
     <div class="section-cta"><a class="btn btn-gold btn-large" href="book.html">Book Your Ride <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
