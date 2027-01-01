@@ -8,12 +8,12 @@ const CONFIG = {
 };
 
 const VEHICLES = [
-  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "/assets/camry-black-optimized.webp", alt: "Black Toyota Camry sedan" },
-  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "/assets/staria-optimized.webp",  alt: "White Hyundai Staria family van" },
-  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "/assets/h1-black-optimized.webp?v=20270101", alt: "Black Hyundai H-1 passenger van" },
-  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "/assets/hiace-optimized.webp",   alt: "White Toyota HiAce group van" },
-  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "/assets/coaster-optimized.webp", alt: "White Toyota Coaster minibus" },
-  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "/assets/yukon-optimized.webp",  alt: "Black GMC Yukon luxury SUV" }
+  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "/assets/vehicle-camry-exterior.webp", interior: "/assets/vehicle-camry-interior.webp", alt: "Black Toyota Camry exterior", interiorAlt: "Toyota Camry interior" },
+  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "/assets/vehicle-staria-exterior.webp", interior: "/assets/vehicle-staria-interior.webp", alt: "White Hyundai Staria exterior", interiorAlt: "Hyundai Staria interior" },
+  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "/assets/vehicle-h1-exterior.webp", interior: "/assets/vehicle-h1-interior.webp", alt: "Black Hyundai H-1 exterior", interiorAlt: "Hyundai H-1 interior" },
+  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "/assets/vehicle-hiace-exterior.webp", interior: "/assets/vehicle-hiace-interior.webp", alt: "Silver Toyota HiAce exterior", interiorAlt: "Toyota HiAce interior" },
+  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "/assets/vehicle-coaster-exterior.webp", interior: "/assets/vehicle-coaster-interior.webp", alt: "White Toyota Coaster exterior", interiorAlt: "Toyota Coaster interior" },
+  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "/assets/vehicle-yukon-exterior.webp", interior: "/assets/vehicle-yukon-interior.webp", alt: "GMC Yukon exterior", interiorAlt: "GMC Yukon interior" }
 ];
 
 /* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
@@ -205,7 +205,7 @@ function renderFleet() {
         <span class="liquid-heart-shape" aria-hidden="true"><span class="liquid-heart-fill"></span><span class="liquid-heart-wave"></span></span>
         <span class="liquid-heart-drops" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
-      <div class="fleet-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></div>
+      <div class="fleet-photo vehicle-photo-pair"><figure><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"><figcaption>Exterior</figcaption></figure><figure><img src="${v.interior}" alt="${v.interiorAlt}" loading="lazy" decoding="async"><figcaption>Interior</figcaption></figure></div>
       <div class="fleet-body">
         <h3 class="fleet-name">${v.name}</h3>
         <p class="fleet-desc">${v.desc}</p>
@@ -236,7 +236,7 @@ function renderFleet() {
 /* ---------- vehicles carousel (home + Vehicles page) ---------- */
 function vehicleSlide(v){
   return `<article class="vehicle-slide" data-vehicle-slide="${v.id}">
-    <div class="vehicle-slide-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></div>
+    <div class="vehicle-slide-photo vehicle-photo-pair"><figure><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"><figcaption>Exterior</figcaption></figure><figure><img src="${v.interior}" alt="${v.interiorAlt}" loading="lazy" decoding="async"><figcaption>Interior</figcaption></figure></div>
     <div class="vehicle-slide-body">
       <h3>${v.name}</h3><p>${v.desc}</p>
       <div class="fleet-cap">${capLine(v)}</div>
