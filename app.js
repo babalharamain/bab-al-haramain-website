@@ -8,12 +8,12 @@ const CONFIG = {
 };
 
 const VEHICLES = [
-  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "assets/camry-black.webp", alt: "Black Toyota Camry sedan" },
-  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "assets/staria.jpg",  alt: "White Hyundai Staria family van" },
-  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "assets/h1-black.webp", alt: "Black Hyundai H-1 passenger van" },
-  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "assets/hiace.jpg",   alt: "White Toyota HiAce group van" },
-  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "assets/coaster.webp", alt: "White Toyota Coaster minibus" },
-  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "assets/yukon.webp",  alt: "Black GMC Yukon luxury SUV" }
+  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "assets/camry-black-optimized.webp", alt: "Black Toyota Camry sedan" },
+  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "assets/staria-optimized.webp",  alt: "White Hyundai Staria family van" },
+  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "assets/h1-black-optimized.webp", alt: "Black Hyundai H-1 passenger van" },
+  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "assets/hiace-optimized.webp",   alt: "White Toyota HiAce group van" },
+  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "assets/coaster-optimized.webp", alt: "White Toyota Coaster minibus" },
+  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "assets/yukon-optimized.webp",  alt: "Black GMC Yukon luxury SUV" }
 ];
 
 /* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
@@ -70,7 +70,7 @@ function renderVehicles() {
   $("#vehicleGrid").innerHTML = VEHICLES.map(v => `
     <button type="button" class="vehicle-card${v.id === state.vehicle ? " is-selected" : ""}" data-vehicle="${v.id}" data-tilt-card role="radio" aria-checked="${v.id === state.vehicle}">
       <span class="check">${ICONS.check}</span>
-      <span class="vehicle-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></span>
+      <span class="vehicle-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></span>
       <span class="vehicle-body">
         <span class="vehicle-name">${v.name}</span>
         <span class="vehicle-desc" style="display:block">${v.desc}</span>
@@ -191,12 +191,12 @@ function renderFleet() {
         <span class="liquid-heart-shape" aria-hidden="true"><span class="liquid-heart-fill"></span><span class="liquid-heart-wave"></span></span>
         <span class="liquid-heart-drops" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
-      <div class="fleet-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></div>
+      <div class="fleet-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></div>
       <div class="fleet-body">
         <h3 class="fleet-name">${v.name}</h3>
         <p class="fleet-desc">${v.desc}</p>
         <div class="fleet-cap">${capLine(v)}</div><p class="vehicle-features">Air-conditioned · Private vehicle · Fixed rate</p><p class="vehicle-start">From <strong>${Math.min(...ROUTES.map(r=>r.prices[v.id]))} SAR</strong> one-way</p>
-        <a class="btn btn-gold btn-small fleet-book" href="book.html?vehicle=${v.id}">Book ${v.name.split(" ").pop()}</a>
+        <a class="btn btn-gold btn-small fleet-book" href="/book?vehicle=${v.id}">Book ${v.name.split(" ").pop()}</a>
       </div>
     </article>`).join("");
   $$("[data-book-vehicle]").forEach(b => b.addEventListener("click", () => {
@@ -223,13 +223,13 @@ function renderFleet() {
 function vehicleSlide(v, showRates=true){
   const start=Math.min(...ROUTES.map(r=>r.prices[v.id]));
   return `<article class="vehicle-slide" data-vehicle-slide="${v.id}">
-    <div class="vehicle-slide-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></div>
+    <div class="vehicle-slide-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></div>
     <div class="vehicle-slide-body">
       <h3>${v.name}</h3><p>${v.desc}</p>
       <div class="fleet-cap">${capLine(v)}</div>
       <p class="vehicle-features">Air-conditioned · Private vehicle${showRates ? " · Fixed rate shown first" : " · Comfortable ride"}</p>
       ${showRates ? `<p class="vehicle-start">From <strong>${start} SAR</strong> <small>one-way · Round Trip double</small></p>` : ""}
-      <a class="btn btn-gold btn-small" href="book.html?vehicle=${v.id}">Book ${v.name}</a>
+      <a class="btn btn-gold btn-small" href="/book?vehicle=${v.id}">Book ${v.name}</a>
     </div></article>`;
 }
 function initVehicleCarousels(){
@@ -250,7 +250,7 @@ function initVehicleCarousels(){
   });
 }
 function routeRow(r) {
-  return `<a class="route-row" href="book.html?route=${r.id}">
+  return `<a class="route-row" href="/book?route=${r.id}">
       <span class="route-icon">${ICONS.pin}</span>
       <span class="route-row-name">${routeLabel(r)}<small>${r.sub}</small></span>
       <span class="route-row-price"><strong>${r.prices.camry} SAR</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">CAMRY</small></span>
@@ -263,9 +263,9 @@ function renderPopular() {
 }
 function renderFullRates() {
   const el = $("#fullRates"); if (!el) return;
-  const head = VEHICLES.map(v => `<th scope="col"><a href="fleet.html">${v.name.replace("Toyota ","").replace("Hyundai ","").replace("GMC ","")}</a><small>${v.passengers} passengers</small></th>`).join("");
+  const head = VEHICLES.map(v => `<th scope="col"><a href="/fleet">${v.name.replace("Toyota ","").replace("Hyundai ","").replace("GMC ","")}</a><small>${v.passengers} passengers</small></th>`).join("");
   const rows = ROUTES.map(r => `<tr><th scope="row">${routeLabel(r)}<small>${r.sub}</small></th>` +
-    VEHICLES.map(v => `<td><a class="rate-cell" href="book.html?vehicle=${v.id}&route=${r.id}" aria-label="Book ${v.name} for ${routeLabel(r)} at ${r.prices[v.id]} SAR">${r.prices[v.id]}</a></td>`).join("") + "</tr>").join("");
+    VEHICLES.map(v => `<td><a class="rate-cell" href="/book?vehicle=${v.id}&route=${r.id}" aria-label="Book ${v.name} for ${routeLabel(r)} at ${r.prices[v.id]} SAR">${r.prices[v.id]}</a></td>`).join("") + "</tr>").join("");
   el.innerHTML = `<table class="rate-table"><thead><tr><th scope="col" class="rate-corner">Route</th>${head}</tr></thead><tbody>${rows}</tbody></table>
     <p class="rate-table-note">All prices in SAR, per vehicle. Tap any price to book that vehicle on that route.</p>`;
 }
@@ -432,7 +432,7 @@ function destinationNote(pair) {
     if (vehicleId) q.set("vehicle", vehicleId);
     if (date) q.set("date", date);
     if (passengers) q.set("passengers", passengers);
-    btn.href = `book.html?${q.toString()}`;
+    btn.href = `/book?${q.toString()}`;
   };
   $$(".trip-tab").forEach(tab => tab.addEventListener("click", () => {
     trip = tab.dataset.trip === "Round Trip" ? "round" : "oneway";
