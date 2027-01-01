@@ -68,7 +68,7 @@ const capLine = v => `<span>${ICONS.users}${v.passengers} passengers</span><span
 function renderVehicles() {
   $("#vehicleGrid")?.removeAttribute("aria-busy");
   const note = $("#vehicleNote");
-  if (note) note.textContent = state.routeSet ? `${tripLabel()} fixed rates for ${routeLabel(route())} — whole car, not per person.${isRoundTrip() ? " Round Trip fare is double the one-way fare." : ""}` : "";
+  if (note) note.textContent = state.routeSet ? `${tripLabel()} fixed rates for ${routeLabel(route())} — whole car, not per person.${isRoundTrip() ? " Round Trip fare is double the one-way fare." : ""}` : "Select From and To first — vehicle rates appear only after your route is selected.";
   $("#vehicleGrid").innerHTML = VEHICLES.map(v => `
     <button type="button" class="vehicle-card${v.id === state.vehicle ? " is-selected" : ""}" data-vehicle="${v.id}" data-tilt-card role="radio" aria-checked="${v.id === state.vehicle}">
       <span class="check">${ICONS.check}</span>
@@ -87,15 +87,15 @@ function renderVehicles() {
 /* ---------- render: routes ---------- */
 function renderRoutes() {
   if (!$("#routeList")) return;
-  $("#routeNote").textContent = `${tripLabel()} fixed rates for the ${vehicle().name} — whole car, not per person.`;
+  $("#routeNote").textContent = state.routeSet ? `${tripLabel()} fixed rate for the selected route and ${vehicle().name} — whole car, not per person.` : "Select a route first — its rate appears only after selection.";
   $("#routeList").innerHTML = ROUTES.map(r => `
-    <button type="button" class="route-card${r.id === state.route ? " is-selected" : ""}" data-route="${r.id}" role="radio" aria-checked="${r.id === state.route}">
+    <button type="button" class="route-card${state.routeSet && r.id === state.route ? " is-selected" : ""}" data-route="${r.id}" role="radio" aria-checked="${state.routeSet && r.id === state.route}">
       <span class="route-icon">${ICONS.pin}</span>
       <span class="route-text">
         <span class="route-name" style="display:block">${routeLabel(r)}</span>
         <span class="route-sub" style="display:block">${r.sub}</span>
       </span>
-      <span class="route-price"><strong>${fareFor(r, state.vehicle)} SAR</strong><small>${tripLabel().toUpperCase()} FIXED RATE</small></span>
+      ${state.routeSet && r.id === state.route ? `<span class="route-price"><strong>${fareFor(r, state.vehicle)} SAR</strong><small>${tripLabel().toUpperCase()} FIXED RATE</small></span>` : `<span class="route-price route-price-hidden"><strong>Select route</strong><small>RATE AFTER SELECTION</small></span>`}
     </button>`).join("");
   $$("#routeList .route-card").forEach(card =>
     card.addEventListener("click", () => { state.route = card.dataset.route; state.routeSet = true; renderRoutes(); renderVehicles(); renderSummary(); }));
@@ -103,6 +103,12 @@ function renderRoutes() {
 
 /* ---------- render: summary + counts ---------- */
 function renderSummary() {
+  if (!$("#summaryBox")) return;
+  if (!state.routeSet) {
+    $("#summaryBox").innerHTML = `<div class="summary-main"><strong>${vehicle().name}</strong> · ${vehicle().passengers} passengers · ${vehicle().bags} bags<br><span class="summary-route">Select From and To to see the rate</span></div>`;
+    if ($("#whatsappBtnLabel")) $("#whatsappBtnLabel").textContent = "Book on WhatsApp";
+    return;
+  }
   $("#summaryBox").innerHTML = `
     <div class="summary-main">
       <strong>${vehicle().name}</strong> · ${vehicle().passengers} passengers · ${vehicle().bags} bags<br>
@@ -203,7 +209,7 @@ function renderFleet() {
       <div class="fleet-body">
         <h3 class="fleet-name">${v.name}</h3>
         <p class="fleet-desc">${v.desc}</p>
-        <div class="fleet-cap">${capLine(v)}</div><p class="vehicle-features">Air-conditioned · Private vehicle · Fixed rate</p><p class="vehicle-start">From <strong>${Math.min(...ROUTES.map(r=>r.prices[v.id]))} SAR</strong> one-way</p>
+        <div class="fleet-cap">${capLine(v)}</div><p class="vehicle-features">Air-conditioned · Private vehicle · Whole car</p><p class="vehicle-detail">${v.passengers <= 4 ? "Best for a couple or small family." : v.passengers <= 7 ? "Best for a family wanting extra comfort." : v.passengers <= 9 ? "Best for a family with luggage." : v.passengers <= 11 ? "Best for a larger family or group." : "Best for a big group travelling together."}</p><p class="vehicle-detail">Rate appears after you select From and To.</p>
         <a class="btn btn-gold btn-small fleet-book" href="/book?vehicle=${v.id}">Book ${v.name.split(" ").pop()}</a>
       </div>
     </article>`).join("");
@@ -228,15 +234,13 @@ function renderFleet() {
 }
 
 /* ---------- vehicles carousel (home + Vehicles page) ---------- */
-function vehicleSlide(v, showRates=true){
-  const start=Math.min(...ROUTES.map(r=>r.prices[v.id]));
+function vehicleSlide(v){
   return `<article class="vehicle-slide" data-vehicle-slide="${v.id}">
     <div class="vehicle-slide-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async"></div>
     <div class="vehicle-slide-body">
       <h3>${v.name}</h3><p>${v.desc}</p>
       <div class="fleet-cap">${capLine(v)}</div>
-      <p class="vehicle-features">Air-conditioned · Private vehicle${showRates ? " · Fixed rate shown first" : " · Comfortable ride"}</p>
-      ${showRates ? `<p class="vehicle-start">From <strong>${start} SAR</strong> <small>one-way · Round Trip double</small></p>` : ""}
+      <p class="vehicle-features">Air-conditioned · Private vehicle · Comfortable ride</p><p class="vehicle-detail">Select From and To to see this vehicle’s rate.</p>
       <a class="btn btn-gold btn-small" href="/book?vehicle=${v.id}">Book ${v.name}</a>
     </div></article>`;
 }
@@ -244,7 +248,7 @@ function initVehicleCarousels(){
   $$("[data-vehicle-carousel]").forEach(wrap=>{
     const track=$("[data-carousel-track]",wrap), dots=$("[data-carousel-dots]",wrap);
     if(!track||track.dataset.ready) return; track.dataset.ready="1";
-    track.innerHTML=VEHICLES.map(v=>vehicleSlide(v,!wrap.hasAttribute("data-hide-vehicle-rates"))).join("");
+    track.innerHTML=VEHICLES.map(v=>vehicleSlide(v)).join("");
     if(dots) dots.innerHTML=VEHICLES.map((v,i)=>`<button type="button" data-carousel-dot="${i}" aria-label="Show ${v.name}"></button>`).join("");
     const slides=$$(".vehicle-slide",track);
     const go=i=>{const n=Math.max(0,Math.min(slides.length-1,i));slides[n].scrollIntoView({behavior:prefersReducedMotion?"auto":"smooth",inline:"start",block:"nearest"});};
@@ -257,11 +261,20 @@ function initVehicleCarousels(){
     sync();
   });
 }
+const ROUTE_PAGES = {
+  "jed-mak": "/jeddah-airport-to-makkah",
+  "jed-mad": "/jeddah-airport-to-madinah",
+  "mak-jed": "/makkah-to-jeddah-airport",
+  "mak-mad": "/makkah-to-madinah",
+  "mad-jed": "/madinah-to-jeddah-airport",
+  "mak-ziyarat": "/makkah-ziyarat-tour",
+  "mad-ziyarat": "/madinah-ziyarat-tour"
+};
 function routeRow(r) {
-  return `<a class="route-row" href="/book?route=${r.id}">
+  return `<a class="route-row" href="${ROUTE_PAGES[r.id] || `/book?route=${r.id}`}">
       <span class="route-icon">${ICONS.pin}</span>
       <span class="route-row-name">${routeLabel(r)}<small>${r.sub}</small></span>
-      <span class="route-row-price"><strong>${r.prices.camry} SAR</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">CAMRY</small></span>
+      <span class="route-row-price route-row-select"><strong>View route</strong><small style="display:block;color:var(--muted);font-size:11px;letter-spacing:.06em">RATES AFTER SELECTION</small></span>
       <span class="route-row-arrow">${ICONS.arrow}</span>
     </a>`;
 }
@@ -269,13 +282,35 @@ function renderPopular() {
   const el = $("#popularRoutes"); if (!el) return;
   el.innerHTML = ["jed-mak","mak-mad","mak-ziyarat","mad-ziyarat"].map(id => routeRow(ROUTES.find(r => r.id === id))).join("");
 }
-function renderFullRates() {
+function renderFullRates(selectedId = "") {
   const el = $("#fullRates"); if (!el) return;
-  const head = VEHICLES.map(v => `<th scope="col"><a href="/fleet">${v.name.replace("Toyota ","").replace("Hyundai ","").replace("GMC ","")}</a><small>${v.passengers} passengers</small></th>`).join("");
-  const rows = ROUTES.map(r => `<tr><th scope="row">${routeLabel(r)}<small>${r.sub}</small></th>` +
-    VEHICLES.map(v => `<td><a class="rate-cell" href="/book?vehicle=${v.id}&route=${r.id}" aria-label="Book ${v.name} for ${routeLabel(r)} at ${r.prices[v.id]} SAR">${r.prices[v.id]}</a></td>`).join("") + "</tr>").join("");
-  el.innerHTML = `<table class="rate-table"><thead><tr><th scope="col" class="rate-corner">Route</th>${head}</tr></thead><tbody>${rows}</tbody></table>
-    <p class="rate-table-note">All prices in SAR, per vehicle. Tap any price to book that vehicle on that route.</p>`;
+  const selected = ROUTES.find(r => r.id === selectedId);
+  const cards = ROUTES.map(r => `
+    <article class="route-choice-card${selected?.id === r.id ? " is-selected" : ""}" data-route-choice="${r.id}">
+      <div><h3>${routeLabel(r)}</h3><p>${r.sub}</p></div>
+      <div class="route-choice-actions">
+        ${ROUTE_PAGES[r.id] ? `<a class="btn btn-outline btn-small" href="${ROUTE_PAGES[r.id]}">Route page</a>` : ""}
+        <button class="btn btn-gold btn-small" type="button" data-select-route="${r.id}">${selected?.id === r.id ? "Route selected" : "Select route"}</button>
+      </div>
+    </article>`).join("");
+  const detail = selected ? `
+    <section class="selected-route-rates" id="selectedRouteRates" aria-live="polite">
+      <p class="section-kicker">SELECTED ROUTE</p>
+      <h2>${routeLabel(selected)}</h2>
+      <p>One-way fixed rates for the whole vehicle, not per person. Round Trip is double the one-way rate.</p>
+      <div class="selected-rate-grid">
+        ${VEHICLES.map(v => `<a class="selected-rate-card" href="/book?vehicle=${v.id}&route=${selected.id}">
+          <img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async">
+          <span><strong>${v.name}</strong><small>${v.passengers} passengers · ${v.bags} bags</small></span>
+          <b>${selected.prices[v.id]} SAR</b>
+        </a>`).join("")}
+      </div>
+    </section>` : `<p class="route-select-note" id="routeSelectNote">Select a route above to see vehicle rates. No rates are shown before a route is selected.</p>`;
+  el.innerHTML = `<div class="route-choice-grid">${cards}</div>${detail}`;
+  $$("[data-select-route]", el).forEach(button => button.addEventListener("click", () => {
+    renderFullRates(button.dataset.selectRoute);
+    $("#selectedRouteRates")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+  }));
 }
 
 /* ---------- WhatsApp booking ---------- */
@@ -293,11 +328,13 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   const name = cleanText($("#fName").value, 80);
   const pickup = cleanText($("#fPickup").value, 200), dropoff = cleanText($("#fDropoff").value, 200);
   const phone = cleanText($("#fPhone").value, 20);
+  const flight = cleanText($("#fFlight")?.value, 40);
   const passengers = parseInt($("#fPassengers").value, 10);
   const bags = parseInt($("#fBags").value, 10);
   const date = $("#fDate").value, time = $("#fTime").value;
   const err = $("#formError");
   const missing = [];
+  if (!state.routeSet) missing.push("From and To route");
   if (!name) missing.push("your name");
   if (!pickup) missing.push("pickup point address");
   if (!dropoff) missing.push("drop point address");
@@ -339,12 +376,13 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
     `Pickup point address: ${pickup}`,
     `Drop point address: ${dropoff}`,
     `Phone number: ${phone}`,
+    ...(flight ? [`Flight number: ${flight}`] : []),
     `Number of passengers: ${passengers}`,
     `Date: ${niceDate}`,
     `Time: ${time}`,
     `Number of bags: ${bags}`,
     "",
-    "Payment: on arrival, as shown on the website. Please confirm my booking. Jazakumullah khairan."
+    "Payment: on arrival, as shown on the website. Please confirm my booking and reply with the driver name, driver phone number, vehicle and vehicle plate number. Jazakumullah khairan."
   ];
   const submitButton = bookingForm.querySelector('button[type="submit"]');
   if (submitButton && !prefersReducedMotion) {
@@ -395,26 +433,32 @@ const FROM_PLACES = [...new Set(DESTINATION_PAIRS.map(p => p.from))];
 const pairsFrom = from => DESTINATION_PAIRS.filter(p => p.from === from);
 const pairFor = (from, to) => DESTINATION_PAIRS.find(p => p.from === from && p.to === to);
 
-function fillOptions(el, values, selected) {
-  el.innerHTML = values.map(v => `<option value="${v}"${v === selected ? " selected" : ""}>${v}</option>`).join("");
-  el.value = selected;
+function fillOptions(el, values, selected, placeholder = "") {
+  el.innerHTML = (placeholder ? `<option value=""${selected ? "" : " selected"} disabled>${placeholder}</option>` : "") +
+    values.map(v => `<option value="${v}"${v === selected ? " selected" : ""}>${v}</option>`).join("");
+  el.value = selected || "";
 }
 
-/* Wires a From/To pair of selects. onChange(pair) fires on init and on
-   every change; pair is always a valid DESTINATION_PAIRS entry. */
+/* Wires a From/To pair. No route is selected until the customer chooses
+   both From and To, unless initialRouteId came from a route-specific link. */
 function initDestinationPicker(fromEl, toEl, initialRouteId, onChange) {
   if (!fromEl || !toEl) return;
-  const initial = DESTINATION_PAIRS.find(p => p.routeId === initialRouteId) || DESTINATION_PAIRS[0];
-  fillOptions(fromEl, FROM_PLACES, initial.from);
+  const initial = DESTINATION_PAIRS.find(p => p.routeId === initialRouteId);
+  fillOptions(fromEl, FROM_PLACES, initial?.from || "", "Select From");
   const syncTo = (keepTo) => {
+    if (!fromEl.value) {
+      fillOptions(toEl, [], "", "Select To");
+      onChange(null);
+      return;
+    }
     const options = pairsFrom(fromEl.value);
-    const chosen = options.find(p => p.to === keepTo) || options[0];
-    fillOptions(toEl, options.map(p => p.to), chosen.to);
-    onChange(chosen);
+    const chosen = options.find(p => p.to === keepTo);
+    fillOptions(toEl, options.map(p => p.to), chosen?.to || "", "Select To");
+    onChange(chosen || null);
   };
-  fromEl.addEventListener("change", () => syncTo(toEl.value));
-  toEl.addEventListener("change", () => onChange(pairFor(fromEl.value, toEl.value)));
-  syncTo(initial.to);
+  fromEl.addEventListener("change", () => syncTo(""));
+  toEl.addEventListener("change", () => onChange(pairFor(fromEl.value, toEl.value) || null));
+  if (initial) syncTo(initial.to); else syncTo("");
 }
 
 function destinationNote(pair) {
@@ -431,16 +475,19 @@ function destinationNote(pair) {
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
   if (!btn) return;
-  let trip = "oneway", routeId = "jed-mak";
+  let trip = "oneway", routeId = "";
   const syncHref = () => {
-    const q = new URLSearchParams({ route: routeId, trip });
+    const q = new URLSearchParams({ trip });
+    if (routeId) q.set("route", routeId);
     const vehicleId = $("#heroVehicle")?.value;
     const date = $("#heroDate")?.value;
     const passengers = $("#heroPassengers")?.value;
     if (vehicleId) q.set("vehicle", vehicleId);
     if (date) q.set("date", date);
     if (passengers) q.set("passengers", passengers);
-    btn.href = `/book?${q.toString()}`;
+    btn.href = routeId ? `/book?${q.toString()}` : "#";
+    btn.setAttribute("aria-disabled", String(!routeId));
+    btn.classList.toggle("is-disabled", !routeId);
   };
   $$(".trip-tab").forEach(tab => tab.addEventListener("click", () => {
     trip = tab.dataset.trip === "Round Trip" ? "round" : "oneway";
@@ -453,14 +500,22 @@ function destinationNote(pair) {
   });
   const heroDate = $("#heroDate");
   if (heroDate) heroDate.min = new Date().toISOString().slice(0, 10);
-  initDestinationPicker($("#heroFrom"), $("#heroTo"), "jed-mak", pair => {
-    routeId = pair.routeId;
+  initDestinationPicker($("#heroFrom"), $("#heroTo"), "", pair => {
+    routeId = pair?.routeId || "";
     syncHref();
-    if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
+    if (msg) {
+      msg.textContent = pair ? destinationNote(pair) : "Select From and To first — vehicle rates will appear after your route is selected.";
+      msg.hidden = false;
+    }
   });
   btn.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
+    if (!routeId) {
+      if (msg) { msg.textContent = "Please select From and To first."; msg.hidden = false; }
+      $("#heroFrom")?.focus();
+      return;
+    }
     syncHref(); /* read the final homepage values at tap time */
     runButtonProgress(btn, () => { window.location.href = btn.href; }, 420);
   });
@@ -475,12 +530,19 @@ function initDestinationStep() {
   });
   const nextBtn = $("#destNext"), msg = $("#destMsg");
   if (!nextBtn) return;
-  initDestinationPicker($("#bookFrom"), $("#bookTo"), state.routeSet ? state.route : "jed-mak", pair => {
-    state.route = pair.routeId; state.routeSet = true;
-    if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
+  initDestinationPicker($("#bookFrom"), $("#bookTo"), state.routeSet ? state.route : "", pair => {
+    state.routeSet = Boolean(pair);
+    if (pair) state.route = pair.routeId;
+    nextBtn.disabled = !pair;
+    nextBtn.setAttribute("aria-disabled", String(!pair));
+    if (msg) {
+      msg.textContent = pair ? destinationNote(pair) : "Select From and To first — vehicle rates appear on the next step.";
+      msg.hidden = false;
+    }
     renderVehicles(); renderRoutes(); renderSummary();
   });
   nextBtn.addEventListener("click", () => {
+    if (!state.routeSet) return;
     if (prefersReducedMotion) { renderVehicles(); goStep(2); return; }
     showVehicleSkeleton();
     runButtonProgress(nextBtn, () => {
@@ -601,7 +663,7 @@ initPillTabs(".tour-tabs", ".tour-tab", "tour-pill");
   const compactToggle = $("#compactRatesToggle");
   if (!search || !searchButton || !input || !tableWrap) return;
 
-  const rows = () => $$("tbody tr", tableWrap);
+  const rows = () => $$(".route-choice-card", tableWrap);
   const applyFilter = () => {
     const query = input.value.trim().toLowerCase();
     let visible = 0;

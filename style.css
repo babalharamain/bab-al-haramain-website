@@ -798,3 +798,36 @@ body.is-rtl .tab-bar,body.is-rtl .header-row,body.is-rtl .book-grid,body.is-rtl 
 body.is-rtl input,body.is-rtl select,body.is-rtl textarea{text-align:right}
 body.is-rtl .hero-content,body.is-rtl .section-title,body.is-rtl .section-lead{text-align:right}
 @media(max-width:640px){.lang-select{max-width:86px;font-size:12px}.header-wa{display:none}}
+
+/* Route-first rates, route pages, confirmation, gallery */
+.is-disabled{opacity:.55}
+button:disabled{opacity:.55;cursor:not-allowed}
+.vehicle-detail{color:var(--muted);font-size:13.5px;margin-top:8px}
+.route-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1020px;margin:0 auto}
+.route-choice-card{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.route-choice-card.is-selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),var(--shadow-sm)}
+.route-choice-card h3{color:var(--green-900);font-size:17px}
+.route-choice-card p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.route-choice-actions{display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.route-select-note{text-align:center;color:var(--muted);font-weight:700;margin:24px auto 0}
+.selected-route-rates{max-width:1020px;margin:34px auto 0;background:#fff;border:1px solid rgba(201,162,75,.55);border-radius:22px;padding:26px}
+.selected-route-rates h2{color:var(--green-900);font-family:'Cormorant Garamond',Georgia,serif;font-size:34px}
+.selected-route-rates>p{color:var(--muted);margin-top:6px}
+.selected-rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.selected-rate-card{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fffdf7}
+.selected-rate-card img{width:92px;height:62px;object-fit:cover;border-radius:10px}
+.selected-rate-card strong{display:block;color:var(--green-900)}
+.selected-rate-card small{display:block;color:var(--muted);margin-top:3px}
+.selected-rate-card b{color:var(--gold-dark);font-size:19px;white-space:nowrap}
+.rate-table-wrap.is-compact .route-choice-card{padding-top:10px;padding-bottom:10px}
+.confirmation-template{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;text-align:left;box-shadow:var(--shadow-sm)}
+.confirmation-template ul{margin:16px 0 16px 20px;line-height:1.9;color:var(--ink)}
+.ziyarat-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ziyarat-gallery figure{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.ziyarat-gallery img{width:100%;height:230px;object-fit:cover;display:block}
+.ziyarat-gallery figcaption{padding:12px 14px;font-weight:700;color:var(--green-900)}
+.route-landing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.route-landing-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.route-landing-card h3{color:var(--green-900)}
+.route-landing-card p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
+@media(max-width:760px){.route-choice-grid,.selected-rate-grid,.ziyarat-gallery,.route-landing-grid{grid-template-columns:1fr}.route-choice-card{align-items:flex-start}.selected-rate-card{grid-template-columns:76px 1fr}.selected-rate-card img{width:76px}.selected-rate-card b{grid-column:2}}
