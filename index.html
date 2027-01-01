@@ -12,65 +12,66 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="home-v2">
 <header class="site-header">
   <div class="header-row">
     <a class="brand" href="index.html" aria-label="Bab Al Haramain home">
       <img class="brand-logo" src="assets/logo-small.png" alt="" width="256" height="256" aria-hidden="true">
-      <span class="brand-text"><span class="brand-name" lang="ar" dir="rtl">باب الحرمين</span><span class="brand-sub">UMRAH TRANSPORT</span></span>
+      <span class="brand-text"><span class="brand-name" lang="ar" dir="rtl">باب الحرمين</span><span class="brand-english">BAB AL HARAMAIN</span><span class="brand-sub">— UMRAH TRANSPORT —</span></span>
     </a>
-    <a class="btn btn-whatsapp btn-small header-wa" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Book on WhatsApp</a>
+    <div class="header-actions"><span class="lang-pill" aria-label="Language: English">◎ EN⌄</span><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
   </div>
-  <nav class="tab-bar" aria-label="Main navigation"><a class="tab is-active" href="index.html" aria-current="page">Home</a><a class="tab" href="book.html">Book</a><a class="tab" href="fleet.html">Fleet</a><a class="tab" href="routes.html">Routes</a><a class="tab" href="ziyarat.html">Ziyarat</a><a class="tab" href="faq.html">FAQ</a><a class="tab" href="faq.html#contact">Contact</a></nav>
+  <nav class="tab-bar" id="mainNav" aria-label="Main navigation"><a class="tab is-active" href="index.html" aria-current="page">Home</a><a class="tab" href="book.html">Book</a><a class="tab" href="fleet.html">Fleet</a><a class="tab" href="routes.html">Routes</a><a class="tab" href="ziyarat.html">Ziyarat</a><a class="tab" href="faq.html">FAQ</a><a class="tab" href="faq.html#contact">Contact</a></nav>
 </header>
-<section class="hero">
-  <div class="hero-bg" role="img" aria-label="Makkah skyline and clock tower at dusk with a white luxury car"></div>
+<section class="hero hero-v2">
+  <div class="hero-bg" role="img" aria-label="Makkah clock tower and Kaaba in bright daylight"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
+    <p class="hero-kicker">— JEDDAH • MAKKAH • MADINAH</p>
     <h1 class="hero-name" lang="ar" dir="rtl">باب الحرمين</h1>
-    <p class="hero-title">UMRAH TRANSPORT</p>
-    <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p class="hero-places">Makkah &nbsp;•&nbsp; Madinah &nbsp;•&nbsp; Jeddah Airport</p>
-    <p class="hero-lead">Private rides between the two holy cities</p>
-    <ul class="hero-points">
-      <li>Fixed Rates</li>
-      <li>Pay on Arrival</li>
-      <li>24/7 Service</li>
-    </ul>
-    <div class="hero-book-card">
-      <h2>Book Your Ride</h2>
-      <div class="ornament ornament-dark" aria-hidden="true"><span></span><i></i><span></span></div>
-      <label class="hero-book-row" for="heroFrom"><span>From</span><select id="heroFrom" class="hero-book-select" aria-label="From">
-        <option value="Jeddah Airport" selected>Jeddah Airport</option>
-        <option value="Jeddah City">Jeddah City</option>
-        <option value="Hajj Terminal">Hajj Terminal</option>
-        <option value="Makkah">Makkah</option>
-        <option value="Madinah">Madinah</option>
-        <option value="Madinah Airport">Madinah Airport</option>
-        <option value="Madinah Hotel">Madinah Hotel</option>
-      </select></label>
-      <label class="hero-book-row" for="heroTo"><span>To</span><select id="heroTo" class="hero-book-select" aria-label="To">
-        <option value="Makkah" selected>Makkah</option>
-      </select></label>
-      <p class="hero-book-msg" id="heroBookMsg" role="status" hidden></p>
-      <a class="btn btn-whatsapp btn-large hero-book-btn" id="heroBookBtn" href="book.html?route=jed-mak">Next</a>
+    <p class="hero-english">Bab Al Haramain</p>
+    <p class="hero-title"><span></span>Umrah Transport<span></span></p>
+    <p class="hero-lead">Comfortable &amp; Trusted Rides<br>for Your Blessed Journey</p>
+    <p class="hero-badge">◇ Fixed rate shown before you book</p>
+  </div>
+</section>
+<section class="booking-wrap" aria-label="Book your ride">
+  <div class="hero-book-card">
+    <div class="book-card-head"><div><h2>Book Your Ride</h2><p>Safe • Comfortable • On Time</p></div><span class="book-car" aria-hidden="true">🚗</span></div>
+    <div class="trip-tabs" role="tablist" aria-label="Trip type">
+      <button type="button" class="trip-tab is-active" data-trip="One Way" role="tab" aria-selected="true">One Way</button>
+      <button type="button" class="trip-tab" data-trip="Round Trip" role="tab" aria-selected="false">Round Trip</button>
     </div>
-    <p class="hero-vehicles">Toyota Camry &nbsp;•&nbsp; Hyundai Staria &nbsp;•&nbsp; GMC Yukon</p>
-    <p class="hero-phone"><a href="https://wa.me/923379248184">+92 337 9248184</a></p>
+    <div class="book-grid">
+      <label class="book-field" for="heroFrom"><span>⌖ Pickup Location</span><select id="heroFrom" aria-label="Pickup location"></select></label>
+      <label class="book-field" for="heroTo"><span>⌖ Drop-off Location</span><select id="heroTo" aria-label="Drop-off location"></select></label>
+      <label class="book-field" for="heroDate"><span>▦ Date</span><input id="heroDate" type="date" aria-label="Date"></label>
+      <label class="book-field" for="heroPassengers"><span>♟ Passengers</span><select id="heroPassengers" aria-label="Passengers"><option value="1">1 Person</option><option value="2">2 Persons</option><option value="3">3 Persons</option><option value="4" selected>4 Persons</option><option value="5">5 Persons</option><option value="6">6 Persons</option><option value="7">7 Persons</option><option value="8">8 Persons</option><option value="9">9 Persons</option><option value="10">10 Persons</option><option value="11">11 Persons</option></select></label>
+      <label class="book-field book-field-wide" for="heroVehicle"><span>🚗 Vehicle Type</span><select id="heroVehicle" aria-label="Vehicle type"><option value="">Choose Vehicle</option><option value="camry">Toyota Camry</option><option value="staria">Hyundai Staria</option><option value="h1">Hyundai H-1</option><option value="hiace">Toyota HiAce</option><option value="coaster">Toyota Coaster</option><option value="yukon">GMC Yukon</option></select></label>
+    </div>
+    <p class="hero-book-msg" id="heroBookMsg" role="status" hidden></p>
+    <a class="btn btn-green btn-large hero-book-btn" id="heroBookBtn" href="book.html?route=jed-mak">Search Vehicles <span aria-hidden="true">→</span></a>
+    <div class="book-trust"><span>◇ 24/7 Support</span><span>◷ On-Time Pickup</span><span>✦ Fixed Fares</span></div>
   </div>
 </section>
 <main>
-<section class="section section-ivory">
+<section class="section home-services">
   <div class="container">
-    <p class="section-kicker">OUR SERVICES</p>
-    <h2 class="section-title">Everything in One Place</h2>
-    <div class="ornament ornament-dark" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p class="section-lead">Airport transfers, intercity travel and Ziyarat tours — choose a service to see full details.</p>
-    <div class="service-grid">
-      <a class="service-card" href="book.html"><h3>Book a Ride</h3><p>Three simple steps: destination, vehicle with rates, your details — then confirm on WhatsApp.</p><span class="service-link">Start booking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="service-card" href="fleet.html"><h3>Our Fleet</h3><p>Six clean, air-conditioned vehicles — sedan to 22-seat minibus.</p><span class="service-link">View vehicles <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="service-card" href="routes.html"><h3>Routes &amp; Rates</h3><p>Fixed rates for every route and vehicle. No surprises, no bargaining.</p><span class="service-link">See all rates <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="service-card" href="ziyarat.html"><h3>Ziyarat Tours</h3><p>Makkah, Madinah, Taif and Badr — the blessed places, with time at each stop.</p><span class="service-link">Explore tours <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <div class="home-section-head"><h2>Our Services</h2><p>— PREMIUM TRANSFERS</p><a href="routes.html">View All ›</a></div>
+    <div class="circle-services">
+      <a href="book.html?route=jed-mak"><span class="circle-icon is-filled">✈</span><strong>Airport<br>Transfers</strong></a>
+      <a href="book.html?route=mak-mad"><span class="circle-icon">▣</span><strong>Makkah<br>Transfers</strong></a>
+      <a href="book.html?route=mad-jed"><span class="circle-icon">♜</span><strong>Madinah<br>Transfers</strong></a>
+      <a href="fleet.html"><span class="circle-icon">👥</span><strong>Group<br>Travel</strong></a>
+    </div>
+    <div class="home-section-head fleet-head"><div><p class="fleet-kicker">Featured Fleet <span>— CHOOSE YOUR COMFORT</span></p><h2>Our Luxury Fleet</h2></div><a href="fleet.html">View All ›</a></div>
+    <div class="featured-fleet">
+      <a class="featured-card" href="book.html?route=jed-mak&vehicle=camry"><img src="assets/camry-black.webp" alt="Toyota Camry sedan" loading="lazy"><span class="featured-shade"></span><span class="featured-text"><strong>Toyota Camry</strong><small>Sedan • 4 Passengers • 4 Bags</small><b>Jeddah Airport → Makkah · SAR 250</b></span></a>
+      <a class="featured-card" href="book.html?route=jed-mak&vehicle=hiace"><img src="assets/hiace.jpg" alt="White Toyota HiAce van" loading="lazy"><span class="featured-shade"></span><span class="featured-text"><strong>Toyota HiAce</strong><small>Van • 11 Passengers • 11 Bags</small><b>Jeddah Airport → Makkah · SAR 350</b></span></a>
+    </div>
+    <div class="comfort-banner">
+      <div><h2>Travel in Comfort, Arrive in Peace</h2><p>Clean vehicles • Fixed rates • Pay on arrival</p><a class="btn btn-gold btn-small" href="faq.html">Why Choose Us →</a></div>
+      <img src="assets/driver-comfort.webp" alt="Driver in a comfortable car" loading="lazy">
     </div>
   </div>
 </section>
@@ -137,6 +138,13 @@
   </div>
   <div class="footer-bottom"><p>© <span id="year"></span> <span lang="ar" dir="rtl">باب الحرمين</span> Umrah Transport. All rights reserved.</p></div>
 </footer>
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a class="is-active" href="index.html"><span>⌂</span>Home</a>
+  <a href="book.html"><span>▦</span>Booking</a>
+  <a class="bottom-center" href="book.html" aria-label="Book a ride"><span>🚗</span></a>
+  <a href="fleet.html"><span>🚘</span>Fleet</a>
+  <a href="https://wa.me/923379248184" target="_blank" rel="noopener noreferrer"><span>☎</span>Contact</a>
+</nav>
 <a class="float-whatsapp" id="floatWhatsapp" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener noreferrer" aria-label="Book on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <script src="app.js"></script>
 </body>

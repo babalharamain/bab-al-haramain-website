@@ -287,6 +287,7 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   const lines = [
     "Assalamu alaikum, I would like to book a ride with باب الحرمين Umrah Transport.",
     "",
+    `Trip type: ${params.get("trip") === "round" ? "Round Trip" : "One Way"}`,
     `Route: ${routeLabel(route())}`,
     `Vehicle: ${vehicle().name}`,
     `Rate: ${price()} SAR (fixed rate — please confirm)`,
@@ -380,10 +381,35 @@ function destinationNote(pair) {
 /* home hero */
 (function initHeroBook() {
   const btn = $("#heroBookBtn"), msg = $("#heroBookMsg");
+  const menuToggle = $("#menuToggle"), mainNav = $("#mainNav");
+  menuToggle?.addEventListener("click", () => {
+    const open = mainNav?.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(Boolean(open)));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
   if (!btn) return;
+  let trip = "oneway", routeId = "jed-mak";
+  const syncHref = () => {
+    const q = new URLSearchParams({ route: routeId, trip });
+    const vehicleId = $("#heroVehicle")?.value;
+    const date = $("#heroDate")?.value;
+    const passengers = $("#heroPassengers")?.value;
+    if (vehicleId) q.set("vehicle", vehicleId);
+    if (date) q.set("date", date);
+    if (passengers) q.set("passengers", passengers);
+    btn.href = `book.html?${q.toString()}`;
+  };
+  $$(".trip-tab").forEach(tab => tab.addEventListener("click", () => {
+    trip = tab.dataset.trip === "Round Trip" ? "round" : "oneway";
+    $$(".trip-tab").forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+    syncHref();
+  }));
+  ["#heroVehicle", "#heroDate", "#heroPassengers"].forEach(sel => $(sel)?.addEventListener("change", syncHref));
+  const heroDate = $("#heroDate");
+  if (heroDate) heroDate.min = new Date().toISOString().slice(0, 10);
   initDestinationPicker($("#heroFrom"), $("#heroTo"), "jed-mak", pair => {
-    btn.href = `book.html?route=${pair.routeId}`;
-    if (!btn.querySelector(".btn-progress-label")) btn.innerHTML = '<span class="btn-progress-label">Next</span>';
+    routeId = pair.routeId;
+    syncHref();
     if (msg) { msg.textContent = destinationNote(pair); msg.hidden = false; }
   });
   btn.addEventListener("click", event => {
@@ -419,10 +445,16 @@ if (floatBtn) floatBtn.href = waChat;
 const yearEl = $("#year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 const dateEl = $("#fDate");
-if (dateEl) dateEl.min = new Date().toISOString().slice(0, 10);
+if (dateEl) {
+  dateEl.min = new Date().toISOString().slice(0, 10);
+  const homeDate = params.get("date");
+  if (homeDate && /^\d{4}-\d{2}-\d{2}$/.test(homeDate) && homeDate >= dateEl.min) dateEl.value = homeDate;
+}
 
 if ($("#vehicleGrid")) {
   renderVehicles(); renderRoutes(); renderSummary(); fillCounts();
+  const homePassengers = parseInt(params.get("passengers"), 10);
+  if (homePassengers >= 1 && homePassengers <= vehicle().passengers) $("#fPassengers").value = String(homePassengers);
   const routePreselected = state.routeSet;
   initDestinationStep();
   goStep(routePreselected ? 2 : 1, false);
