@@ -237,11 +237,19 @@ function renderFullRates() {
 
 /* ---------- WhatsApp booking ---------- */
 const bookingForm = $("#bookingForm");
+
+/* Security: strip control chars and markup from free text before it is
+   placed in the WhatsApp message; cap lengths. Client-side only — there
+   is no server, so this guards message formatting, not a backend. */
+const cleanText = (value, max) => String(value || "")
+  .replace(/[\u0000-\u001F\u007F<>`]/g, " ")
+  .replace(/\s+/g, " ").trim().slice(0, max);
+
 if (bookingForm) bookingForm.addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#fName").value.trim();
-  const pickup = $("#fPickup").value.trim(), dropoff = $("#fDropoff").value.trim();
-  const phone = $("#fPhone").value.trim();
+  const name = cleanText($("#fName").value, 80);
+  const pickup = cleanText($("#fPickup").value, 200), dropoff = cleanText($("#fDropoff").value, 200);
+  const phone = cleanText($("#fPhone").value, 20);
   const passengers = parseInt($("#fPassengers").value, 10);
   const bags = parseInt($("#fBags").value, 10);
   const date = $("#fDate").value, time = $("#fTime").value;
@@ -250,7 +258,8 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   if (!name) missing.push("your name");
   if (!pickup) missing.push("pickup point address");
   if (!dropoff) missing.push("drop point address");
-  if (!phone || phone.replace(/\D/g, "").length < 7) missing.push("a valid phone number");
+  const phoneDigits = phone.replace(/\D/g, "");
+  if (!/^[+0-9][0-9 ()-]*$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) missing.push("a valid phone number");
   if (!passengers || passengers < 1) missing.push("number of passengers");
   if (!date) missing.push("date");
   if (!time) missing.push("time");
@@ -260,7 +269,12 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   if (!missing.length && !problem && bags > vehicle().bags) problem = `The ${vehicle().name} takes up to ${vehicle().bags} bags. Please choose a bigger vehicle or fewer bags.`;
   if (!missing.length && !problem) {
     const today = new Date(); today.setHours(0, 0, 0, 0);
-    if (new Date(date + "T00:00:00") < today) problem = "Please choose a date that is not in the past.";
+    const chosen = new Date(date + "T00:00:00");
+    const horizon = new Date(today); horizon.setFullYear(horizon.getFullYear() + 2);
+    if (Number.isNaN(chosen.getTime())) problem = "Please choose a valid date.";
+    else if (chosen < today) problem = "Please choose a date that is not in the past.";
+    else if (chosen > horizon) problem = "Please choose a date within the next two years.";
+    else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) problem = "Please choose a valid time.";
   }
   if (missing.length || problem) {
     err.textContent = problem || `Please add ${missing.join(", ")} so we can confirm your booking.`;

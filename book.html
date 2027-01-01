@@ -19,7 +19,7 @@
       <img class="brand-logo" src="assets/logo-small.png" alt="" width="256" height="256" aria-hidden="true">
       <span class="brand-text"><span class="brand-name" lang="ar" dir="rtl">باب الحرمين</span><span class="brand-sub">UMRAH TRANSPORT</span></span>
     </a>
-    <a class="btn btn-whatsapp btn-small header-wa" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Book on WhatsApp</a>
+    <a class="btn btn-whatsapp btn-small header-wa" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Book on WhatsApp</a>
   </div>
   <nav class="tab-bar" aria-label="Main navigation"><a class="tab" href="index.html">Home</a><a class="tab is-active" href="book.html" aria-current="page">Book</a><a class="tab" href="fleet.html">Fleet</a><a class="tab" href="routes.html">Routes</a><a class="tab" href="ziyarat.html">Ziyarat</a><a class="tab" href="faq.html">FAQ</a><a class="tab" href="faq.html#contact">Contact</a></nav>
 </header>
@@ -78,14 +78,14 @@
         <div class="summary-box" id="summaryBox"></div>
         <form id="bookingForm" novalidate>
           <div class="form-grid">
-            <label class="field field-wide"><span>Name *</span><input type="text" id="fName" autocomplete="name" placeholder="Your full name"></label>
-            <label class="field field-wide"><span>Pickup point address *</span><input type="text" id="fPickup" autocomplete="street-address" placeholder="e.g. Hotel name and area, Makkah — or Jeddah Airport Terminal 1"></label>
-            <label class="field field-wide"><span>Drop point address *</span><input type="text" id="fDropoff" placeholder="e.g. Hotel name and area, Madinah"></label>
-            <label class="field field-wide"><span>Phone number *</span><input type="tel" id="fPhone" autocomplete="tel" placeholder="+92 300 0000000"></label>
-            <label class="field"><span>Number of passengers *</span><select id="fPassengers"></select></label>
-            <label class="field"><span>Date *</span><input type="date" id="fDate"></label>
-            <label class="field"><span>Time *</span><input type="time" id="fTime"></label>
-            <label class="field"><span>Number of bags *</span><select id="fBags"></select></label>
+            <label class="field field-wide"><span>Name *</span><input type="text" id="fName" autocomplete="name" maxlength="80" required placeholder="Your full name"></label>
+            <label class="field field-wide"><span>Pickup point address *</span><input type="text" id="fPickup" autocomplete="street-address" maxlength="200" required placeholder="e.g. Hotel name and area, Makkah — or Jeddah Airport Terminal 1"></label>
+            <label class="field field-wide"><span>Drop point address *</span><input type="text" id="fDropoff" autocomplete="street-address" maxlength="200" required placeholder="e.g. Hotel name and area, Madinah"></label>
+            <label class="field field-wide"><span>Phone number *</span><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[+0-9][0-9 ()-]{6,19}" required placeholder="+92 300 0000000"></label>
+            <label class="field"><span>Number of passengers *</span><select id="fPassengers" required></select></label>
+            <label class="field"><span>Date *</span><input type="date" id="fDate" required></label>
+            <label class="field"><span>Time *</span><input type="time" id="fTime" required></label>
+            <label class="field"><span>Number of bags *</span><select id="fBags" required></select></label>
           </div>
           <p class="form-error" id="formError" role="alert" hidden></p>
           <div class="panel-actions">
@@ -135,7 +135,7 @@
   </div>
   <div class="footer-bottom"><p>© <span id="year"></span> <span lang="ar" dir="rtl">باب الحرمين</span> Umrah Transport. All rights reserved.</p></div>
 </footer>
-<a class="float-whatsapp" id="floatWhatsapp" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
+<a class="float-whatsapp" id="floatWhatsapp" href="https://wa.me/923379248184?text=Assalamu%20alaikum%2C%20I%20have%20a%20question%20about%20booking%20with%20Bab%20Al%20Haramain%20Umrah%20Transport." target="_blank" rel="noopener noreferrer" aria-label="Book on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.6.9 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3Zm5.9 16.9c-.2.6-1.4 1.3-2 1.3-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.3 1.1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></a>
 <script src="app.js"></script>
 </body>
 </html>
