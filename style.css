@@ -752,3 +752,21 @@ body{background:var(--ivory)}
   .bottom-nav .bottom-center span{font-size:30px}
 }
 @media(max-width:390px){.book-grid{grid-template-columns:1fr}.featured-fleet{grid-template-columns:1fr}.circle-services{grid-template-columns:repeat(4,1fr)}.circle-icon{width:60px;height:60px}}
+
+/* Homepage hero crop fix: portrait daylight image must not use desktop cover
+   (that zoomed it soft and pushed Kaaba/clock out). Height-based sizing
+   anchored right keeps clock tower + Kaaba in frame at every width. */
+.home-v2 .hero-v2{background:linear-gradient(90deg,#043f2f 0%,#064e3b 52%,#9fd3e8 100%)}
+.home-v2 .hero-bg{transform:none;background:url('assets/hero-daylight.webp') right 22%/auto 118% no-repeat}
+.home-v2 .hero-overlay{background:linear-gradient(90deg,rgba(3,63,47,.97) 0%,rgba(4,78,59,.92) 42%,rgba(4,78,59,.42) 62%,rgba(255,250,240,0) 76%),linear-gradient(180deg,rgba(255,250,240,.14),transparent 35%,rgba(255,250,240,.06))}
+@media(min-width:1600px){
+  .home-v2 .hero-v2{min-height:640px}
+  .home-v2 .hero-bg{background-size:auto 124%;background-position:right 18%}
+}
+@media(max-width:1023px){
+  .home-v2 .hero-bg{background-size:auto 112%;background-position:right 25%}
+}
+@media(max-width:700px){
+  .home-v2 .hero-bg{background-size:auto 108%;background-position:62% 25%}
+  .home-v2 .hero-overlay{background:linear-gradient(90deg,rgba(3,63,47,.96) 0%,rgba(4,78,59,.84) 52%,rgba(4,78,59,.22) 100%)}
+}
