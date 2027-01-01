@@ -220,15 +220,15 @@ function renderFleet() {
 }
 
 /* ---------- vehicles carousel (home + Vehicles page) ---------- */
-function vehicleSlide(v){
+function vehicleSlide(v, showRates=true){
   const start=Math.min(...ROUTES.map(r=>r.prices[v.id]));
   return `<article class="vehicle-slide" data-vehicle-slide="${v.id}">
     <div class="vehicle-slide-photo"><img src="${v.img}" alt="${v.alt}" loading="lazy"></div>
     <div class="vehicle-slide-body">
       <h3>${v.name}</h3><p>${v.desc}</p>
       <div class="fleet-cap">${capLine(v)}</div>
-      <p class="vehicle-features">Air-conditioned · Private vehicle · Fixed rate shown first</p>
-      <p class="vehicle-start">From <strong>${start} SAR</strong> <small>one-way · Round Trip double</small></p>
+      <p class="vehicle-features">Air-conditioned · Private vehicle${showRates ? " · Fixed rate shown first" : " · Comfortable ride"}</p>
+      ${showRates ? `<p class="vehicle-start">From <strong>${start} SAR</strong> <small>one-way · Round Trip double</small></p>` : ""}
       <a class="btn btn-gold btn-small" href="book.html?vehicle=${v.id}">Book ${v.name}</a>
     </div></article>`;
 }
@@ -236,7 +236,7 @@ function initVehicleCarousels(){
   $$("[data-vehicle-carousel]").forEach(wrap=>{
     const track=$("[data-carousel-track]",wrap), dots=$("[data-carousel-dots]",wrap);
     if(!track||track.dataset.ready) return; track.dataset.ready="1";
-    track.innerHTML=VEHICLES.map(vehicleSlide).join("");
+    track.innerHTML=VEHICLES.map(v=>vehicleSlide(v,!wrap.hasAttribute("data-hide-vehicle-rates"))).join("");
     if(dots) dots.innerHTML=VEHICLES.map((v,i)=>`<button type="button" data-carousel-dot="${i}" aria-label="Show ${v.name}"></button>`).join("");
     const slides=$$(".vehicle-slide",track);
     const go=i=>{const n=Math.max(0,Math.min(slides.length-1,i));slides[n].scrollIntoView({behavior:prefersReducedMotion?"auto":"smooth",inline:"start",block:"nearest"});};
