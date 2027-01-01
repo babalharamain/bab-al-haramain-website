@@ -788,3 +788,13 @@ body{background:var(--ivory)}
 .carousel-dots button.is-active{background:#064e3b;transform:scale(1.25)}
 .book-trip-tabs{margin:0 0 16px}
 @media(max-width:700px){.carousel-prev{left:2px}.carousel-next{right:2px}.vehicle-slide{flex-basis:88%}}
+
+/* Language selector + RTL */
+.lang-select-wrap{display:inline-flex;align-items:center;gap:4px;background:#fffaf0;border:1px solid #c6a15b;border-radius:999px;padding:4px 8px;color:#064e3b;font-weight:700}
+.lang-select{border:0;background:transparent;color:#064e3b;font:inherit;font-size:13px;max-width:118px;cursor:pointer}
+.lang-select:focus{outline:2px solid #0a8560;outline-offset:2px}
+body.is-rtl{direction:rtl;text-align:right}
+body.is-rtl .tab-bar,body.is-rtl .header-row,body.is-rtl .book-grid,body.is-rtl .trip-tabs{direction:rtl}
+body.is-rtl input,body.is-rtl select,body.is-rtl textarea{text-align:right}
+body.is-rtl .hero-content,body.is-rtl .section-title,body.is-rtl .section-lead{text-align:right}
+@media(max-width:640px){.lang-select{max-width:86px;font-size:12px}.header-wa{display:none}}
