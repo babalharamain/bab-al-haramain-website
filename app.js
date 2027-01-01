@@ -8,12 +8,12 @@ const CONFIG = {
 };
 
 const VEHICLES = [
-  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "assets/camry-black-optimized.webp", alt: "Black Toyota Camry sedan" },
-  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "assets/staria-optimized.webp",  alt: "White Hyundai Staria family van" },
-  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "assets/h1-black-optimized.webp", alt: "Black Hyundai H-1 passenger van" },
-  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "assets/hiace-optimized.webp",   alt: "White Toyota HiAce group van" },
-  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "assets/coaster-optimized.webp", alt: "White Toyota Coaster minibus" },
-  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "assets/yukon-optimized.webp",  alt: "Black GMC Yukon luxury SUV" }
+  { id: "camry",   name: "Toyota Camry",   desc: "Comfortable sedan",         passengers: 4,  bags: 4,  img: "/assets/camry-black-optimized.webp", alt: "Black Toyota Camry sedan" },
+  { id: "staria",  name: "Hyundai Staria", desc: "Family van — most popular", passengers: 9,  bags: 9,  img: "/assets/staria-optimized.webp",  alt: "White Hyundai Staria family van" },
+  { id: "h1",      name: "Hyundai H-1",    desc: "Spacious family van",       passengers: 9,  bags: 9,  img: "/assets/h1-black-optimized.webp?v=20270101", alt: "Black Hyundai H-1 passenger van" },
+  { id: "hiace",   name: "Toyota HiAce",   desc: "Large group van",           passengers: 11, bags: 11, img: "/assets/hiace-optimized.webp",   alt: "White Toyota HiAce group van" },
+  { id: "coaster", name: "Toyota Coaster", desc: "Minibus for big groups",    passengers: 22, bags: 22, img: "/assets/coaster-optimized.webp", alt: "White Toyota Coaster minibus" },
+  { id: "yukon",   name: "GMC Yukon",      desc: "VIP luxury SUV",            passengers: 7,  bags: 7,  img: "/assets/yukon-optimized.webp",  alt: "Black GMC Yukon luxury SUV" }
 ];
 
 /* prices[vehicleId] in SAR per vehicle — Aji's confirmed rates */
@@ -38,11 +38,13 @@ const ROUTES = [
   { id: "hotel-madapt", from: "Madinah Hotel",  to: "Airport",       sub: "Airport drop-off", prices: { camry: 150, staria: 200, h1: 150, hiace: 200, coaster: 300, yukon: 300 } }
 ];
 
-const state = { vehicle: "camry", route: "jed-mak", routeSet: false, step: 1, trip: "oneway" };
+const state = { vehicle: "camry", route: "jed-mak", routeSet: false, step: 1, trip: "oneway", passengers: 2 };
 const params = new URLSearchParams(location.search);
 if (VEHICLES.some(v => v.id === params.get("vehicle"))) state.vehicle = params.get("vehicle");
 if (ROUTES.some(r => r.id === params.get("route"))) { state.route = params.get("route"); state.routeSet = true; }
 if (params.get("trip") === "round") state.trip = "round";
+const requestedPassengers = parseInt(params.get("passengers"), 10);
+if (requestedPassengers >= 1 && requestedPassengers <= 22) state.passengers = requestedPassengers;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const vehicle = () => VEHICLES.find(v => v.id === state.vehicle);
@@ -112,9 +114,15 @@ function renderSummary() {
 function fillCounts() {
   const v = vehicle();
   const p = $("#fPassengers"), b = $("#fBags");
-  const pv = Math.min(parseInt(p.value) || 2, v.passengers);
+  if (!p || !b) return;
+  /* Keep the passenger count chosen on the homepage even while a smaller
+     vehicle is selected; validation asks for a bigger vehicle instead of
+     silently changing the customer's number. */
+  const pv = Math.max(1, Math.min(parseInt(p.value) || state.passengers || 2, 22));
+  state.passengers = pv;
   const bv = Math.min(parseInt(b.value) || 2, v.bags);
-  p.innerHTML = Array.from({ length: v.passengers }, (_, i) => `<option value="${i + 1}"${i + 1 === pv ? " selected" : ""}>${i + 1}</option>`).join("");
+  p.innerHTML = Array.from({ length: Math.max(v.passengers, pv) }, (_, i) => `<option value="${i + 1}"${i + 1 === pv ? " selected" : ""}>${i + 1}</option>`).join("");
+  p.value = String(pv);
   b.innerHTML = Array.from({ length: v.bags + 1 }, (_, i) => `<option value="${i}"${i === bv ? " selected" : ""}>${i}</option>`).join("");
 }
 
@@ -439,7 +447,10 @@ function destinationNote(pair) {
     $$(".trip-tab").forEach(t => { t.classList.toggle("is-active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
     syncHref();
   }));
-  ["#heroVehicle", "#heroDate", "#heroPassengers"].forEach(sel => $(sel)?.addEventListener("change", syncHref));
+  ["#heroVehicle", "#heroDate", "#heroPassengers"].forEach(sel => {
+    $(sel)?.addEventListener("change", syncHref);
+    $(sel)?.addEventListener("input", syncHref);
+  });
   const heroDate = $("#heroDate");
   if (heroDate) heroDate.min = new Date().toISOString().slice(0, 10);
   initDestinationPicker($("#heroFrom"), $("#heroTo"), "jed-mak", pair => {
@@ -450,6 +461,7 @@ function destinationNote(pair) {
   btn.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
+    syncHref(); /* read the final homepage values at tap time */
     runButtonProgress(btn, () => { window.location.href = btn.href; }, 420);
   });
 })();
@@ -493,8 +505,7 @@ if (dateEl) {
 
 if ($("#vehicleGrid")) {
   renderVehicles(); renderRoutes(); renderSummary(); fillCounts();
-  const homePassengers = parseInt(params.get("passengers"), 10);
-  if (homePassengers >= 1 && homePassengers <= vehicle().passengers) $("#fPassengers").value = String(homePassengers);
+  $("#fPassengers")?.addEventListener("change", event => { state.passengers = parseInt(event.target.value, 10) || state.passengers; });
   const routePreselected = state.routeSet;
   initDestinationStep();
   goStep(routePreselected ? 2 : 1, false);
