@@ -44,7 +44,9 @@ Downloaded from Wikimedia Commons, resized to max 960px and converted to WebP. N
 - assets/vehicle-yukon-exterior.webp — GMC Yukon exterior; Mr.choppers; CC BY-SA 3.0; https://commons.wikimedia.org/wiki/File:2021_GMC_Yukon_Denali_in_Hunter_Metallic,_front_left.jpg
 - assets/vehicle-yukon-interior.webp — GMC Yukon interior; deathpallie325; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:2022_GMC_Yukon_interior.jpg
 
-No verified freely licensed exact photo was found in the sources checked for Maqam-e-Ismail, Masjid Fath (Makkah), or Bagh-e-Salman Farsi (RA); the Ziyarat page says so and uses no substitute photo for those three.
+- Maqam-e-Ismail (Hijr Ismail / Hateem) — معتز توفيق اغبارية, CC BY-SA 3.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hajr_Ismail,_Makkah.jpg (resized, WebP, assets/ziyarat-maqam-ismail.webp)
+
+No verified freely licensed exact photo was found in the sources checked for Masjid Fath (Makkah) or Bagh-e-Salman Farsi (RA); the Ziyarat page says so and uses no substitute photo for those two.
 
 ## Taif and Badr Ziyarat photos
 
