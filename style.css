@@ -770,3 +770,21 @@ body{background:var(--ivory)}
   .home-v2 .hero-bg{background-size:auto 108%;background-position:62% 25%}
   .home-v2 .hero-overlay{background:linear-gradient(90deg,rgba(3,63,47,.96) 0%,rgba(4,78,59,.84) 52%,rgba(4,78,59,.22) 100%)}
 }
+
+/* Vehicles carousel + round-trip */
+.vehicle-carousel{position:relative;margin-top:20px}
+.vehicle-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vehicle-track::-webkit-scrollbar{display:none}
+.vehicle-slide{flex:0 0 min(86%,380px);scroll-snap-align:start;background:#fffdf7;border:1px solid #e7cf9a;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(6,78,59,.14);color:#17352a}
+@media(min-width:900px){.vehicle-slide{flex-basis:31.5%}}
+.vehicle-slide-photo{aspect-ratio:16/10;background:#e9f2ec}.vehicle-slide-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.vehicle-slide-body{padding:18px}.vehicle-slide-body h3{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:#064e3b;margin:0 0 6px}
+.vehicle-slide-body p{margin:6px 0}.vehicle-features{color:#52665b;font-size:13.5px}
+.vehicle-start{color:#064e3b}.vehicle-start strong{color:#8a6a24;font-size:20px}
+.carousel-arrow{position:absolute;top:38%;z-index:3;width:44px;height:44px;border-radius:50%;border:2px solid #c6a15b;background:#064e3b;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(6,78,59,.3)}
+.carousel-prev{left:-8px}.carousel-next{right:-8px}
+.carousel-dots{display:flex;justify-content:center;gap:8px;padding:2px 0 6px}
+.carousel-dots button{width:10px;height:10px;border-radius:50%;border:1px solid #087354;background:#fff;padding:0;cursor:pointer}
+.carousel-dots button.is-active{background:#064e3b;transform:scale(1.25)}
+.book-trip-tabs{margin:0 0 16px}
+@media(max-width:700px){.carousel-prev{left:2px}.carousel-next{right:2px}.vehicle-slide{flex-basis:88%}}
