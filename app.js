@@ -268,7 +268,9 @@ const ROUTE_PAGES = {
   "mak-mad": "/makkah-to-madinah",
   "mad-jed": "/madinah-to-jeddah-airport",
   "mak-ziyarat": "/makkah-ziyarat-tour",
-  "mad-ziyarat": "/madinah-ziyarat-tour"
+  "mad-ziyarat": "/madinah-ziyarat-tour",
+  "taif": "/taif-ziyarat-tour",
+  "badr": "/badr-ziyarat-tour"
 };
 function routeRow(r) {
   return `<a class="route-row" href="${ROUTE_PAGES[r.id] || `/book?route=${r.id}`}">

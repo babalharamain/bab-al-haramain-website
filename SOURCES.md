@@ -45,3 +45,16 @@ Downloaded from Wikimedia Commons, resized to max 960px and converted to WebP. N
 - assets/vehicle-yukon-interior.webp — GMC Yukon interior; deathpallie325; CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:2022_GMC_Yukon_interior.jpg
 
 No verified freely licensed exact photo was found in the sources checked for Maqam-e-Ismail, Masjid Fath (Makkah), or Bagh-e-Salman Farsi (RA); the Ziyarat page says so and uses no substitute photo for those three.
+
+## Taif and Badr Ziyarat photos
+
+- Masjid Abdullah bin Abbas (RA) — Muhammad Sobri, CC BY-SA 4.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87_%D8%A8%D9%86_%D8%B9%D8%A8%D8%A7%D8%B3.jpg (resized, WebP, assets/ziyarat-taif-ibn-abbas.webp)
+- Masjid Al-Koo — no verified freely licensed photo found in Wikimedia Commons/Pexels/Unsplash sources checked; no substitute photo used.
+- Masjid Addas — Dall2611, CC BY-SA 4.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D9%80%D8%AF_%D8%B9%D8%AF%D8%A7%D8%B3.jpg (resized, WebP, assets/ziyarat-taif-addas.webp)
+- Bagh-e-Addas — no verified freely licensed photo found in Wikimedia Commons/Pexels/Unsplash sources checked; no substitute photo used.
+- Masjid Ali — Richard Mortel, CC BY 2.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mosque_of_Ali_bin_Abi_Talib,_al-Taif,_Saudi_Arabia_(1).jpg (resized, WebP, assets/ziyarat-taif-ali.webp)
+- Masjid Al-Arish — ناصح 1000, CC BY-SA 4.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B9%D8%B1%D9%8A%D8%B4.jpg (resized, WebP, assets/ziyarat-badr-arish.webp)
+- Maidan-e-Badr — Richard Mortel, CC BY 2.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:General_view_of_the_battlefield_and_burial_ground_of_Badr,_Saudi_Arabia,_site_of_the_historic_battle_between_the_Prophet_Muhammad_and_the_Quraysh_in_624_(1).jpg (resized, WebP, assets/ziyarat-badr-maidan.webp)
+- Jabal Malaika — Richard Mortel, CC BY 2.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mountain_of_the_Angels_(Jabal_al-Mala%27ika);_Badr,_Saudi_Arabia_(5).jpg (resized, WebP, assets/ziyarat-badr-malaika.webp)
+- Bir-e-Shifa — no verified freely licensed photo found in Wikimedia Commons/Pexels/Unsplash sources checked; no substitute photo used.
+- Qabrastan Shuhada-e-Badr — Dr Pukhtunyar Afghan, CC BY-SA 4.0, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Cemetery_of_martyrs_of_The_Battle_of_Badr_Al_Kubra_at_the_wells_of_Badr.jpg (resized, WebP, assets/ziyarat-badr-qabrastan.webp)
