@@ -1,5 +1,5 @@
 /* ============================================================
-   باب الحرمين — Umrah Transport
+   باب الحرمين — Umrah Taxi
    CONFIG: Aji's WhatsApp booking number.
    Rates below are Aji's confirmed rates (new list, 2026-12-30).
    ============================================================ */
@@ -194,8 +194,15 @@ $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(+b.datas
 /* ---------- fleet + popular routes ---------- */
 const FAVOURITE_KEY = "bab-al-haramain-favourite-vehicles";
 function favouriteVehicles() {
-  try { return new Set(JSON.parse(localStorage.getItem(FAVOURITE_KEY) || "[]")); }
-  catch { return new Set(); }
+  /* Security (20-point checklist): browser storage holds only
+     favourite vehicle ids — never tokens/secrets — and stored
+     values are validated against the known vehicle list, so
+     tampered storage cannot inject markup or unknown ids. */
+  try {
+    const stored = JSON.parse(localStorage.getItem(FAVOURITE_KEY) || "[]");
+    if (!Array.isArray(stored)) return new Set();
+    return new Set(stored.filter(id => VEHICLES.some(v => v.id === id)));
+  } catch { return new Set(); }
 }
 function renderFleet() {
   const favourites = favouriteVehicles();
@@ -367,7 +374,7 @@ if (bookingForm) bookingForm.addEventListener("submit", e => {
   err.hidden = true;
   const niceDate = new Date(date + "T00:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const lines = [
-    "Assalamu alaikum, I would like to book a ride with باب الحرمين Umrah Transport.",
+    "Assalamu alaikum, I would like to book a ride with باب الحرمين عمرہ ٹیکسی.",
     "",
     `Trip type: ${tripLabel()}`,
     `Route: ${routeLabel(route())}`,
@@ -555,7 +562,7 @@ function initDestinationStep() {
 }
 
 /* ---------- misc / page init ---------- */
-const waChat = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Assalamu alaikum, I have a question about booking with باب الحرمين Umrah Transport.")}`;
+const waChat = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("Assalamu alaikum, I have a question about booking with باب الحرمين عمرہ ٹیکسی.")}`;
 const floatBtn = $("#floatWhatsapp");
 if (floatBtn) floatBtn.href = waChat;
 const yearEl = $("#year");
