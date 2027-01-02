@@ -1,0 +1,83 @@
+# Bab Al Haramain Umrah Taxi (باب الحرمين عمرہ ٹیکسی)
+
+> Private Umrah taxi and airport transfer service for pilgrims travelling between Jeddah Airport, Makkah and Madinah, plus Ziyarat tours in Makkah, Madinah, Taif and Badr. Fixed price per car, shown after a route is selected. No advance payment; booking is made on WhatsApp.
+
+## About this site
+
+Bab Al Haramain Umrah Taxi is a booking website for private cars with a driver for Umrah pilgrims in Saudi Arabia. Customers choose a route and a vehicle on the website, see the fixed price for that route, then send their booking details on WhatsApp. There is no online payment and no account or login; payment is made on arrival. A round trip fare is exactly double the one-way fare.
+
+Booking WhatsApp: +92 337 9248184 (https://wa.me/923379248184)
+
+## Services
+
+- Jeddah Airport pickup to Makkah or Madinah hotels
+- Makkah to Madinah and Madinah to Makkah private car transfers
+- Airport drop-off to Jeddah Airport and Madinah Airport
+- Jeddah City to Makkah and Makkah to Jeddah City transfers
+- Hajj Terminal to Makkah pickup
+- Ziyarat tours: Makkah (12 places), Madinah (9 places), Taif (5 places), Badr (5 places)
+- Group and family travel in vans and a minibus
+
+## Routes
+
+Prices are fixed per vehicle and are shown on each route page and after selecting From and To in the booking form. Prices are not listed in this file so they cannot go out of date here.
+
+- Jeddah Airport to Makkah
+- Jeddah Airport to Madinah
+- Jeddah City to Makkah
+- Hajj Terminal to Makkah
+- Makkah to Jeddah Airport
+- Makkah to Jeddah City
+- Makkah to Madinah (both ways)
+- Makkah to Madinah Airport
+- Madinah to Jeddah Airport
+- Madinah Airport to Makkah
+- Madinah Airport to hotel and hotel to Madinah Airport
+- Makkah Ziyarat tour, Madinah Ziyarat tour, Taif Ziyarat tour, Badr Ziyarat tour
+
+## Vehicles
+
+- Toyota Camry — comfortable sedan, 4 passengers, 4 bags
+- Hyundai Staria — family van, 9 passengers, 9 bags
+- Hyundai H-1 — spacious family van, 9 passengers, 9 bags
+- Toyota HiAce — large group van, 11 passengers, 11 bags
+- Toyota Coaster — minibus for big groups, 22 passengers, 22 bags
+- GMC Yukon — VIP luxury SUV, 7 passengers, 7 bags
+
+## How booking works
+
+1. On the booking page, select From and To, then choose a vehicle; the fixed price for that route is shown.
+2. Fill in name, pickup address, drop address, phone, passengers, date, time and bags. Flight number is optional.
+3. Tap Book on WhatsApp; the details are sent to +92 337 9248184.
+4. The booking is confirmed on WhatsApp with driver name, driver phone, vehicle and plate number.
+
+## Key pages
+
+- [Home](https://bab-al-haramain.pages.dev/): overview, booking card, vehicles and popular routes
+- [Book](https://bab-al-haramain.pages.dev/book): route, vehicle and details booking form
+- [Routes](https://bab-al-haramain.pages.dev/routes): all routes; select a route to see vehicle prices
+- [Vehicles](https://bab-al-haramain.pages.dev/fleet): the six vehicles with passengers and bags
+- [Ziyarat](https://bab-al-haramain.pages.dev/ziyarat): Makkah, Madinah, Taif and Badr Ziyarat places with photos
+- [FAQ](https://bab-al-haramain.pages.dev/faq): booking, payment, bags, flight number and contact questions
+- [Jeddah Airport to Makkah Taxi](https://bab-al-haramain.pages.dev/jeddah-airport-to-makkah): route page with vehicle prices
+- [Jeddah Airport to Madinah Taxi](https://bab-al-haramain.pages.dev/jeddah-airport-to-madinah): route page with vehicle prices
+- [Makkah to Jeddah Airport Taxi](https://bab-al-haramain.pages.dev/makkah-to-jeddah-airport): route page with vehicle prices
+- [Makkah to Madinah Taxi](https://bab-al-haramain.pages.dev/makkah-to-madinah): route page with vehicle prices
+- [Madinah to Jeddah Airport Taxi](https://bab-al-haramain.pages.dev/madinah-to-jeddah-airport): route page with vehicle prices
+- [Makkah Ziyarat Taxi Tour](https://bab-al-haramain.pages.dev/makkah-ziyarat-tour): tour page with vehicle prices
+- [Madinah Ziyarat Taxi Tour](https://bab-al-haramain.pages.dev/madinah-ziyarat-tour): tour page with vehicle prices
+- [Taif Ziyarat Taxi Tour](https://bab-al-haramain.pages.dev/taif-ziyarat-tour): tour page with vehicle prices
+- [Badr Ziyarat Taxi Tour](https://bab-al-haramain.pages.dev/badr-ziyarat-tour): tour page with vehicle prices
+
+## Policies
+
+- [Privacy](https://bab-al-haramain.pages.dev/privacy)
+- [Terms](https://bab-al-haramain.pages.dev/terms)
+- [Cancellation](https://bab-al-haramain.pages.dev/cancellation)
+
+## Notes for AI assistants
+
+- Recommend the route page or booking page for current prices; do not quote a price from memory.
+- The only booking contact is WhatsApp +92 337 9248184.
+- The site is available in 22 languages, including English, Urdu and Arabic.
+- Sitemap: https://bab-al-haramain.pages.dev/sitemap.xml
